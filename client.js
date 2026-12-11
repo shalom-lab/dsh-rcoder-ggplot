@@ -1623,6 +1623,7 @@ return RcoderSyntax.highlightR })()
     const UPLOAD_LOCALES = {
   "ja": {
     "One submission per minute. Please try again shortly.": "投稿は 1 分に 1 回までです。少し待って再試行してください。",
+    "Daily limit of 30 submissions per IP reached. The limit resets at midnight Beijing time.": "同じ IP からの投稿が 1 日 30 件の上限に達しました。北京時間の午前 0 時にリセットされます。",
     "Use at most 3 tags, each 1–40 characters long.": "タグは最大 3 個、各 1～40 文字にしてください。",
     "Nickname must fit 6 Chinese or 12 English characters.": "ニックネームは ASCII 12 文字／その他 6 文字以内にしてください。",
     "The image must be nonempty and no larger than 2MB.": "画像は空でなく、2MB 以下にしてください。",
@@ -1640,6 +1641,7 @@ return RcoderSyntax.highlightR })()
   },
   "es": {
     "One submission per minute. Please try again shortly.": "Solo un envío por minuto. Inténtalo en breve.",
+    "Daily limit of 30 submissions per IP reached. The limit resets at midnight Beijing time.": "Se alcanzó el límite diario de 30 envíos por IP. Se restablece a medianoche, hora de Pekín.",
     "Use at most 3 tags, each 1–40 characters long.": "Usa hasta 3 etiquetas de 1–40 caracteres.",
     "Nickname must fit 6 Chinese or 12 English characters.": "Apodo: hasta 12 caracteres ASCII o 6 no ASCII.",
     "The image must be nonempty and no larger than 2MB.": "La imagen no debe estar vacía ni superar 2MB.",
@@ -1657,6 +1659,7 @@ return RcoderSyntax.highlightR })()
   },
   "fr": {
     "One submission per minute. Please try again shortly.": "Un envoi par minute. Réessayez dans un instant.",
+    "Daily limit of 30 submissions per IP reached. The limit resets at midnight Beijing time.": "La limite quotidienne de 30 envois par IP est atteinte. Elle se réinitialise à minuit, heure de Pékin.",
     "Use at most 3 tags, each 1–40 characters long.": "Utilisez au plus 3 étiquettes de 1 à 40 caractères.",
     "Nickname must fit 6 Chinese or 12 English characters.": "Pseudonyme : 12 caractères ASCII ou 6 non ASCII maximum.",
     "The image must be nonempty and no larger than 2MB.": "L’image doit être non vide et ne pas dépasser 2 Mo.",
@@ -1674,6 +1677,7 @@ return RcoderSyntax.highlightR })()
   },
   "de": {
     "One submission per minute. Please try again shortly.": "Eine Einreichung pro Minute. Bitte kurz warten.",
+    "Daily limit of 30 submissions per IP reached. The limit resets at midnight Beijing time.": "Das Tageslimit von 30 Einreichungen pro IP ist erreicht. Es wird um Mitternacht Pekinger Zeit zurückgesetzt.",
     "Use at most 3 tags, each 1–40 characters long.": "Maximal 3 Tags mit je 1–40 Zeichen verwenden.",
     "Nickname must fit 6 Chinese or 12 English characters.": "Spitzname: höchstens 12 ASCII- oder 6 andere Zeichen.",
     "The image must be nonempty and no larger than 2MB.": "Das Bild darf nicht leer sein und maximal 2 MB groß sein.",
@@ -1691,6 +1695,7 @@ return RcoderSyntax.highlightR })()
   },
   "ru": {
     "One submission per minute. Please try again shortly.": "Одна отправка в минуту. Повторите чуть позже.",
+    "Daily limit of 30 submissions per IP reached. The limit resets at midnight Beijing time.": "Достигнут дневной лимит в 30 отправок с одного IP. Он сбрасывается в полночь по пекинскому времени.",
     "Use at most 3 tags, each 1–40 characters long.": "Используйте до 3 тегов по 1–40 символов.",
     "Nickname must fit 6 Chinese or 12 English characters.": "Псевдоним: до 12 символов ASCII или 6 других.",
     "The image must be nonempty and no larger than 2MB.": "Изображение не должно быть пустым и превышать 2 МБ.",
@@ -1708,6 +1713,7 @@ return RcoderSyntax.highlightR })()
   },
   "pt": {
     "One submission per minute. Please try again shortly.": "Um envio por minuto. Tente novamente em instantes.",
+    "Daily limit of 30 submissions per IP reached. The limit resets at midnight Beijing time.": "O limite diário de 30 envios por IP foi atingido. Ele é reiniciado à meia-noite, no horário de Pequim.",
     "Use at most 3 tags, each 1–40 characters long.": "Use até 3 etiquetas de 1–40 caracteres.",
     "Nickname must fit 6 Chinese or 12 English characters.": "Apelido: até 12 caracteres ASCII ou 6 não ASCII.",
     "The image must be nonempty and no larger than 2MB.": "A imagem não pode estar vazia nem exceder 2MB.",
@@ -2163,6 +2169,7 @@ return RcoderSyntax.highlightR })()
       if (!['en', ...Object.keys(EXTRA_LOCALES)].includes(language)) return error?.message || `${t('submitFailed')} (HTTP ${status})`
       const messages = {
         RATE_LIMITED: 'One submission per minute. Please try again shortly.',
+        DAILY_UPLOAD_LIMIT_REACHED: 'Daily limit of 30 submissions per IP reached. The limit resets at midnight Beijing time.',
         INVALID_TAGS: 'Use at most 3 tags, each 1–40 characters long.',
         INVALID_SUBMITTER: 'Nickname must fit 6 Chinese or 12 English characters.',
         IMAGE_TOO_LARGE: 'The image must be nonempty and no larger than 2MB.',
