@@ -1,0 +1,60 @@
+name: Publish npm package
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: read
+concurrency:
+  group: rcoder-npm-publish
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.repository == 'shalom-lab/dsh-rcoder-ggplot' && github.event.created
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false
+      - run: npm install --global npm@11
+      - name: Verify tagged plugin and prepare npm README
+        shell: bash
+        run: |
+          node --check index.js
+          node --check client.js
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict'
+          import {readFileSync, writeFileSync} from 'node:fs'
+          const pkg = JSON.parse(readFileSync('package.json', 'utf8'))
+          assert.equal(pkg.name, 'dsh-rcoder-ggplot')
+          assert.equal(pkg.repository.url, 'git+https://github.com/shalom-lab/dsh-rcoder-ggplot.git')
+          assert.equal(process.env.GITHUB_REF_NAME, `v${pkg.version}`)
+          assert.equal(pkg.dsh.bundle.patch, './cordis.patch.yml')
+          assert.match(readFileSync('cordis.patch.yml', 'utf8'), /name: 'dsh-rcoder-ggplot'/)
+          assert.match(readFileSync('client.js', 'utf8'), /^window\.__ModuleLoader__\.load\(\{\r?\n  id: 'dsh-rcoder-ggplot',/)
+          const root = `https://cdn.jsdelivr.net/npm/${pkg.name}@${pkg.version}/`
+          const readme = readFileSync('README.md', 'utf8').replace(/src="([^"\s]+)"/g, (match, asset) =>
+            pkg.files.includes(asset) ? `src="${root}${asset}"` : match)
+          writeFileSync('README.md', readme.replaceAll('](LICENSE)', `](${root}LICENSE)`))
+          NODE
+      - name: Verify npm package contents
+        shell: bash
+        run: |
+          npm pack --dry-run --json --ignore-scripts > "$RUNNER_TEMP/rcoder-pack.json"
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict'
+          import {readFileSync} from 'node:fs'
+          const pkg = JSON.parse(readFileSync('package.json', 'utf8'))
+          const [pack] = JSON.parse(readFileSync(`${process.env.RUNNER_TEMP}/rcoder-pack.json`, 'utf8'))
+          assert.deepEqual(pack.files.map(file => file.path).sort(), [...pkg.files, 'package.json'].sort())
+          NODE
+      - name: Publish with npm Trusted Publishing
+        run: npm publish --access public --ignore-scripts
