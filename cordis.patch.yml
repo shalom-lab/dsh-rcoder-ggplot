@@ -1,0 +1,4 @@
+- insert:
+    - id: rcoder
+      name: 'dsh-rcoder-ggplot'
+      config: {}

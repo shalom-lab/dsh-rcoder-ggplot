@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Rcoder Graphiques",
+    "description": "Générez du code R exécutable à partir d’un graphique de référence et utilisez votre R local pour le rendu."
+  }
+}

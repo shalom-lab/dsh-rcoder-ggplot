@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Rcoder Gráficos",
+    "description": "Gere código R executável a partir de um gráfico de referência e renderize com R local."
+  }
+}

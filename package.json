@@ -1,0 +1,65 @@
+{
+  "version": "1.0.10",
+  "license": "MIT",
+  "homepage": "https://www.npmjs.com/package/dsh-rcoder-ggplot",
+  "keywords": [
+    "dsh-plugin",
+    "rcoder",
+    "r",
+    "ggplot"
+  ],
+  "type": "module",
+  "description": "dsh-rcoder-ggplot — recreate reference charts and create editable R visualizations in DeepSeek Harness.",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
+    }
+  },
+  "name": "dsh-rcoder-ggplot",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/shalom-lab/dsh-rcoder-ggplot.git"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/zh.json",
+    "locale/en.json",
+    "locale/ja.json",
+    "locale/es.json",
+    "locale/fr.json",
+    "locale/de.json",
+    "locale/ru.json",
+    "locale/pt.json",
+    "icon.svg",
+    "icon.png",
+    "screenshots.json",
+    "image/chat-workspace.png",
+    "image/artifact-preview.png",
+    "image/community-gallery.png",
+    "image/wechat-group.png",
+    "samples/reference-bar.png",
+    "samples/replicated-bar.png",
+    "README.md",
+    "LICENSE",
+    "licenses/prismjs-LICENSE"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  }
+}
