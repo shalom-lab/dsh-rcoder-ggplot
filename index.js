@@ -95,7 +95,7 @@ If PREVIOUS ACCEPTED RENDER images are supplied, compare both versions against t
 When pass=false, follow the JSON block with one fenced r block containing the complete corrected script. Keep R code OUTSIDE JSON so quotes and newlines need no JSON escaping. When pass=true, omit the R block.
 The metadata describes the CURRENT RENDER being reviewed, not a hypothetical future corrected chart.
 ${METADATA_PROMPT}
-Pass if no material actionable difference remains. Otherwise fix the largest concrete differences while preserving correct elements, data sources, transformations and the user's intent. Do not redesign or make speculative cosmetic changes. Keep suitable package choices or use a better suited package when needed, honoring explicitly requested packages. Use native functions from ggpubr, ComplexHeatmap, lattice or any suitable R package rather than forcing a hand-built ggplot2 solution. Include required library calls and the package-appropriate rendering call. The host owns the PNG device and supplies its dimensions. Never call png(), pdf(), ggsave(), dev.off(), install.packages(), setwd(), network operations or modify uploaded files. Always read uploaded data from its supplied path. No prose outside the requested blocks.`
+Pass as soon as a usable chart conveys the requested structure and meaning. Request an edit only for a clear issue such as missing panels or key labels, incorrect encoding, or clipping that hurts readability. Leave minor visual differences alone. Preserve correct elements, data sources, transformations, and the user's intent. Keep suitable package choices or use a better suited package when needed, honoring explicitly requested packages. Use native functions from ggpubr, ComplexHeatmap, lattice or any suitable R package rather than forcing a hand-built ggplot2 solution. Include required library calls and the package-appropriate rendering call. The host owns the PNG device and supplies its dimensions. Never call png(), pdf(), ggsave(), dev.off(), install.packages(), setwd(), network operations or modify uploaded files. Always read uploaded data from its supplied path. No prose outside the requested blocks.`
 
 function extractJsonObject(text) {
   const clean = String(text ?? '').trim().replace(/^\x60\x60\x60(?:json)?\s*/i, '').replace(/\s*\x60\x60\x60$/, '').trim()
@@ -1225,9 +1225,6 @@ const SYSTEM_EN = {
   "模型本次没有返回内容，正在自动重试…": "The model returned no content. Retrying…",
   "请求被中断，正在自动重试…": "The request was interrupted. Retrying…",
   "模型这次没有给出 R 代码，请补充“请给出完整 R 代码”后重试。": "The model did not provide R code. Ask for a complete R script and retry.",
-  "视觉微调未成功出图，已保留上一轮可用结果。": "Visual refinement did not produce a chart. The previous usable result was kept.",
-  "视觉微调未改善结果，已保留上一版。": "Visual refinement did not improve the chart. The previous version was kept.",
-  "仍有少量视觉差异，已返回当前可用版本，可继续对话调整。": "Minor visual differences remain. The current usable version was returned; continue the conversation to refine it.",
   "已生成 R 复刻代码。": "R chart code generated."
 }
 
@@ -1235,7 +1232,6 @@ const SYSTEM_EN = {
 const SYSTEM_EXTRA = {
   "ja": {
     "Could not read the rendered image.": "描画画像を読み込めません。",
-    "Visual refinement did not improve the chart. The previous version was kept.": "調整で改善されなかったため、前の図を保持しました。",
     "Invalid visual review response.": "画像比較の応答形式が無効です。",
     "Execution cancelled.": "実行をキャンセルしました。",
     "Rscript was not found. Select your R installation in settings.": "Rscript が見つかりません。設定で R インストール先を選択してください。",
@@ -1276,8 +1272,6 @@ const SYSTEM_EXTRA = {
     "The model returned no content. Retrying…": "モデルの出力が空でした。再試行中…",
     "The request was interrupted. Retrying…": "要求が中断されました。再試行中…",
     "The model did not provide R code. Ask for a complete R script and retry.": "R コードがありません。完全な R スクリプトを求めて再試行してください。",
-    "Visual refinement did not produce a chart. The previous usable result was kept.": "視覚調整で図を生成できませんでした。前の結果を保持しました。",
-    "Minor visual differences remain. The current usable version was returned; continue the conversation to refine it.": "わずかな見た目の差が残っています。利用可能な結果を返しました。チャットで続けて調整できます。",
     "R chart code generated.": "R の描画コードを生成しました。",
     "Invalid R path: $1": "無効な R パス：$1",
     "R execution timed out ($1 seconds).": "R の実行がタイムアウトしました（$1 秒）。",
@@ -1289,8 +1283,6 @@ const SYSTEM_EXTRA = {
     "Could not save the data file: $1": "データファイルを保存できません：$1",
     "Could not read an image: $1": "画像を読み込めません：$1",
     "Could not complete the R code: $1": "R コードを補完できません：$1",
-    "Automatic repair did not complete: $1": "自動修復を完了できません：$1",
-    "Visual refinement did not complete. The usable result was kept: $1": "視覚調整が完了しませんでした。有効な結果を保持しました：$1",
     "Request failed: $1": "リクエスト失敗：$1",
     "One submission per minute. Please try again shortly.": "投稿は 1 分に 1 回までです。少し待って再試行してください。",
     "Use at most 3 tags, each 1–40 characters long.": "タグは最大 3 個、各 1～40 文字にしてください。",
@@ -1312,7 +1304,6 @@ const SYSTEM_EXTRA = {
   },
   "es": {
     "Could not read the rendered image.": "No se pudo leer la imagen generada.",
-    "Visual refinement did not improve the chart. The previous version was kept.": "El ajuste no mejoró el gráfico. Se conservó la versión anterior.",
     "Invalid visual review response.": "Respuesta de comparación visual no válida.",
     "Execution cancelled.": "Ejecución cancelada.",
     "Rscript was not found. Select your R installation in settings.": "No se encontró Rscript. Selecciona la instalación de R en ajustes.",
@@ -1353,8 +1344,6 @@ const SYSTEM_EXTRA = {
     "The model returned no content. Retrying…": "El modelo no devolvió contenido. Reintentando…",
     "The request was interrupted. Retrying…": "Se interrumpió la solicitud. Reintentando…",
     "The model did not provide R code. Ask for a complete R script and retry.": "El modelo no dio código R. Pide un script completo y reintenta.",
-    "Visual refinement did not produce a chart. The previous usable result was kept.": "El ajuste visual no produjo un gráfico. Se conservó el resultado anterior.",
-    "Minor visual differences remain. The current usable version was returned; continue the conversation to refine it.": "Quedan pequeñas diferencias visuales. Se devolvió la versión utilizable actual; continúa el chat para ajustarla.",
     "R chart code generated.": "Código R del gráfico generado.",
     "Invalid R path: $1": "Ruta de R no válida: $1",
     "R execution timed out ($1 seconds).": "Se agotó el tiempo de R ($1 segundos).",
@@ -1366,8 +1355,6 @@ const SYSTEM_EXTRA = {
     "Could not save the data file: $1": "No se pudo guardar el archivo de datos: $1",
     "Could not read an image: $1": "No se pudo leer una imagen: $1",
     "Could not complete the R code: $1": "No se pudo completar el código R: $1",
-    "Automatic repair did not complete: $1": "No se completó la reparación automática: $1",
-    "Visual refinement did not complete. The usable result was kept: $1": "El ajuste visual no se completó. Se conservó el resultado utilizable: $1",
     "Request failed: $1": "Solicitud fallida: $1",
     "One submission per minute. Please try again shortly.": "Solo un envío por minuto. Inténtalo en breve.",
     "Use at most 3 tags, each 1–40 characters long.": "Usa hasta 3 etiquetas de 1–40 caracteres.",
@@ -1389,7 +1376,6 @@ const SYSTEM_EXTRA = {
   },
   "fr": {
     "Could not read the rendered image.": "Impossible de lire l’image générée.",
-    "Visual refinement did not improve the chart. The previous version was kept.": "L’affinement n’a pas amélioré le graphique. La version précédente est conservée.",
     "Invalid visual review response.": "Réponse de comparaison visuelle invalide.",
     "Execution cancelled.": "Exécution annulée.",
     "Rscript was not found. Select your R installation in settings.": "Rscript introuvable. Sélectionnez l’installation R dans les paramètres.",
@@ -1430,8 +1416,6 @@ const SYSTEM_EXTRA = {
     "The model returned no content. Retrying…": "Le modèle n’a rien renvoyé. Nouvelle tentative…",
     "The request was interrupted. Retrying…": "Requête interrompue. Nouvelle tentative…",
     "The model did not provide R code. Ask for a complete R script and retry.": "Le modèle n’a pas fourni de code R. Demandez un script complet et réessayez.",
-    "Visual refinement did not produce a chart. The previous usable result was kept.": "L’ajustement visuel n’a pas produit de graphique. Le résultat précédent a été conservé.",
-    "Minor visual differences remain. The current usable version was returned; continue the conversation to refine it.": "De légères différences visuelles restent. La version utilisable actuelle est renvoyée ; poursuivez la discussion pour l’ajuster.",
     "R chart code generated.": "Code R du graphique généré.",
     "Invalid R path: $1": "Chemin R invalide : $1",
     "R execution timed out ($1 seconds).": "Délai R dépassé ($1 secondes).",
@@ -1443,8 +1427,6 @@ const SYSTEM_EXTRA = {
     "Could not save the data file: $1": "Impossible d’enregistrer le fichier de données : $1",
     "Could not read an image: $1": "Impossible de lire une image : $1",
     "Could not complete the R code: $1": "Impossible de compléter le code R : $1",
-    "Automatic repair did not complete: $1": "Réparation automatique inachevée : $1",
-    "Visual refinement did not complete. The usable result was kept: $1": "Ajustement visuel inachevé. Le résultat utilisable est conservé : $1",
     "Request failed: $1": "Échec de la requête : $1",
     "One submission per minute. Please try again shortly.": "Un envoi par minute. Réessayez dans un instant.",
     "Use at most 3 tags, each 1–40 characters long.": "Utilisez au plus 3 étiquettes de 1 à 40 caractères.",
@@ -1466,7 +1448,6 @@ const SYSTEM_EXTRA = {
   },
   "de": {
     "Could not read the rendered image.": "Gerendertes Bild konnte nicht gelesen werden.",
-    "Visual refinement did not improve the chart. The previous version was kept.": "Die Verfeinerung hat das Diagramm nicht verbessert. Die vorherige Version wurde beibehalten.",
     "Invalid visual review response.": "Ungültige Antwort beim visuellen Vergleich.",
     "Execution cancelled.": "Ausführung abgebrochen.",
     "Rscript was not found. Select your R installation in settings.": "Rscript nicht gefunden. R-Installation in den Einstellungen wählen.",
@@ -1507,8 +1488,6 @@ const SYSTEM_EXTRA = {
     "The model returned no content. Retrying…": "Das Modell hat keinen Inhalt geliefert. Erneuter Versuch…",
     "The request was interrupted. Retrying…": "Anfrage unterbrochen. Erneuter Versuch…",
     "The model did not provide R code. Ask for a complete R script and retry.": "Das Modell lieferte keinen R-Code. Vollständiges Skript anfordern und erneut versuchen.",
-    "Visual refinement did not produce a chart. The previous usable result was kept.": "Visuelle Anpassung erzeugte kein Diagramm. Vorheriges Ergebnis wurde beibehalten.",
-    "Minor visual differences remain. The current usable version was returned; continue the conversation to refine it.": "Kleine visuelle Abweichungen bleiben. Aktuelle nutzbare Version zurückgegeben; im Chat weiter anpassen.",
     "R chart code generated.": "R-Code für das Diagramm erstellt.",
     "Invalid R path: $1": "Ungültiger R-Pfad: $1",
     "R execution timed out ($1 seconds).": "R-Zeitlimit überschritten ($1 Sekunden).",
@@ -1520,8 +1499,6 @@ const SYSTEM_EXTRA = {
     "Could not save the data file: $1": "Datendatei konnte nicht gespeichert werden: $1",
     "Could not read an image: $1": "Ein Bild konnte nicht gelesen werden: $1",
     "Could not complete the R code: $1": "R-Code konnte nicht vervollständigt werden: $1",
-    "Automatic repair did not complete: $1": "Automatische Reparatur nicht abgeschlossen: $1",
-    "Visual refinement did not complete. The usable result was kept: $1": "Visuelle Anpassung nicht abgeschlossen. Nutzbares Ergebnis beibehalten: $1",
     "Request failed: $1": "Anfrage fehlgeschlagen: $1",
     "One submission per minute. Please try again shortly.": "Eine Einreichung pro Minute. Bitte kurz warten.",
     "Use at most 3 tags, each 1–40 characters long.": "Maximal 3 Tags mit je 1–40 Zeichen verwenden.",
@@ -1543,7 +1520,6 @@ const SYSTEM_EXTRA = {
   },
   "ru": {
     "Could not read the rendered image.": "Не удалось прочитать построенное изображение.",
-    "Visual refinement did not improve the chart. The previous version was kept.": "Уточнение не улучшило график. Сохранена предыдущая версия.",
     "Invalid visual review response.": "Некорректный ответ визуальной проверки.",
     "Execution cancelled.": "Выполнение отменено.",
     "Rscript was not found. Select your R installation in settings.": "Rscript не найден. Укажите установку R в настройках.",
@@ -1584,8 +1560,6 @@ const SYSTEM_EXTRA = {
     "The model returned no content. Retrying…": "Модель не вернула содержимое. Повторная попытка…",
     "The request was interrupted. Retrying…": "Запрос прерван. Повторная попытка…",
     "The model did not provide R code. Ask for a complete R script and retry.": "Модель не предоставила код R. Запросите полный скрипт и повторите.",
-    "Visual refinement did not produce a chart. The previous usable result was kept.": "Визуальное уточнение не создало график. Предыдущий результат сохранён.",
-    "Minor visual differences remain. The current usable version was returned; continue the conversation to refine it.": "Остались небольшие визуальные отличия. Возвращена текущая рабочая версия; продолжите уточнение в чате.",
     "R chart code generated.": "Код R для графика создан.",
     "Invalid R path: $1": "Некорректный путь R: $1",
     "R execution timed out ($1 seconds).": "Тайм-аут выполнения R ($1 сек.).",
@@ -1597,8 +1571,6 @@ const SYSTEM_EXTRA = {
     "Could not save the data file: $1": "Не удалось сохранить файл данных: $1",
     "Could not read an image: $1": "Не удалось прочитать изображение: $1",
     "Could not complete the R code: $1": "Не удалось дополнить код R: $1",
-    "Automatic repair did not complete: $1": "Автоисправление не завершено: $1",
-    "Visual refinement did not complete. The usable result was kept: $1": "Визуальное уточнение не завершено. Рабочий результат сохранён: $1",
     "Request failed: $1": "Ошибка запроса: $1",
     "One submission per minute. Please try again shortly.": "Одна отправка в минуту. Повторите чуть позже.",
     "Use at most 3 tags, each 1–40 characters long.": "Используйте до 3 тегов по 1–40 символов.",
@@ -1620,7 +1592,6 @@ const SYSTEM_EXTRA = {
   },
   "pt": {
     "Could not read the rendered image.": "Não foi possível ler a imagem gerada.",
-    "Visual refinement did not improve the chart. The previous version was kept.": "O ajuste não melhorou o gráfico. A versão anterior foi mantida.",
     "Invalid visual review response.": "Resposta de comparação visual inválida.",
     "Execution cancelled.": "Execução cancelada.",
     "Rscript was not found. Select your R installation in settings.": "Rscript não encontrado. Selecione a instalação do R nos ajustes.",
@@ -1661,8 +1632,6 @@ const SYSTEM_EXTRA = {
     "The model returned no content. Retrying…": "O modelo não retornou conteúdo. Tentando novamente…",
     "The request was interrupted. Retrying…": "A solicitação foi interrompida. Tentando novamente…",
     "The model did not provide R code. Ask for a complete R script and retry.": "O modelo não forneceu código R. Solicite um script completo e tente novamente.",
-    "Visual refinement did not produce a chart. The previous usable result was kept.": "O ajuste visual não produziu um gráfico. O resultado anterior foi mantido.",
-    "Minor visual differences remain. The current usable version was returned; continue the conversation to refine it.": "Restam pequenas diferenças visuais. A versão utilizável atual foi retornada; continue a conversa para ajustar.",
     "R chart code generated.": "Código R do gráfico gerado.",
     "Invalid R path: $1": "Caminho do R inválido: $1",
     "R execution timed out ($1 seconds).": "Tempo esgotado no R ($1 segundos).",
@@ -1674,8 +1643,6 @@ const SYSTEM_EXTRA = {
     "Could not save the data file: $1": "Não foi possível salvar o arquivo de dados: $1",
     "Could not read an image: $1": "Não foi possível ler uma imagem: $1",
     "Could not complete the R code: $1": "Não foi possível completar o código R: $1",
-    "Automatic repair did not complete: $1": "A correção automática não foi concluída: $1",
-    "Visual refinement did not complete. The usable result was kept: $1": "O ajuste visual não foi concluído. O resultado utilizável foi mantido: $1",
     "Request failed: $1": "Falha na solicitação: $1",
     "One submission per minute. Please try again shortly.": "Um envio por minuto. Tente novamente em instantes.",
     "Use at most 3 tags, each 1–40 characters long.": "Use até 3 etiquetas de 1–40 caracteres.",
@@ -1718,8 +1685,6 @@ function translateSystemText(value, language) {
     [/^数据文件保存失败：(.*)$/s, 'Could not save the data file: $1'],
     [/^有一张图片未能读取：(.*)$/s, 'Could not read an image: $1'],
     [/^补全 R 代码失败：(.*)$/s, 'Could not complete the R code: $1'],
-    [/^自动修复没有完成：(.*)$/s, 'Automatic repair did not complete: $1'],
-    [/^视觉微调未完成，已保留可用结果：(.*)$/s, 'Visual refinement did not complete. The usable result was kept: $1'],
     [/^请求失败：(.*)$/s, 'Request failed: $1'],
   ]
   for (const [pattern, replacement] of rules) {
@@ -2207,57 +2172,62 @@ async function handleChat(req, res, services) {
     if (code) stream.send({ type: 'code', code })
     if (controller.signal.aborted) throw new Error('已停止生成')
 
+    const renderPlot = (plotCode) => runner.run(plotCode, {
+      signal: controller.signal,
+      timeoutSeconds: body.timeoutSeconds,
+      canvas,
+      onInstall: (packages) => stream.send({ type: 'status', phase: 'installing', packages }),
+    })
+    let repairAttempts = 0
+    const repairPlot = async (plotCode, plotRun, { differences = [] } = {}) => {
+      const attemptedScripts = new Set([plotCode.trim()])
+      while (!plotRun.ok && plotRun.code === 'R_ERROR' && repairAttempts < 2) {
+        if (controller.signal.aborted) throw new Error('已停止生成')
+        repairAttempts += 1
+        stream.send({ type: 'status', phase: 'repairing' })
+        try {
+          const repairText = await generate({
+            provider: model.provider,
+            model: model.model,
+            system: REPAIR_PROMPT,
+            messages: [{ role: 'user', content: [{
+              type: 'text',
+              text: [...promptParts,
+                differences.length ? `视觉微调目标：${differences.join('; ')}` : '',
+                `修复尝试 ${repairAttempts}/2。请改正本次 R 报错并返回完整脚本。\n\n失败的 R 代码：\n\`\`\`r\n${plotCode}\n\`\`\`\n\nstderr：\n${truncate(plotRun.stderr || plotRun.error, 6000)}\n\nstdout：\n${truncate(plotRun.stdout, 2000)}`,
+              ].filter(Boolean).join('\n\n'),
+            }] }],
+            maxTokens: 32768,
+            ...(effortFor(model, 'low') === undefined ? {} : { reasoningEffort: effortFor(model, 'low') }),
+          }, controller.signal)
+          const revised = extractCode(repairText).code
+          if (!revised || attemptedScripts.has(revised)) continue
+          attemptedScripts.add(revised)
+          stream.send({ type: 'status', phase: 'running-repair' })
+          const revisedRun = await renderPlot(revised)
+          if (controller.signal.aborted) throw new Error('已停止生成')
+          plotCode = revised
+          plotRun = revisedRun
+        } catch (error) {
+          if (controller.signal.aborted) throw error
+          console.warn('[rcoder] R repair stopped:', truncate(error?.message ?? error, 1000))
+          break
+        }
+      }
+      return { code: plotCode, run: plotRun }
+    }
+
     let run
     if (code && settings.autoRun && body.autoRun !== false) {
       stream.send({ type: 'status', phase: 'running' })
-      run = await runner.run(code, {
-        signal: controller.signal,
-        timeoutSeconds: body.timeoutSeconds,
-        canvas,
-        onInstall: (packages) => stream.send({ type: 'status', phase: 'installing', packages }),
-      })
-      stream.send({ type: 'run', run })
-      if (!run.ok && run.code === 'R_ERROR') {
-        stream.send({ type: 'status', phase: 'repairing' })
-        try {
-          const repairText = await generate(
-            {
-              provider: model.provider,
-              model: model.model,
-              system: REPAIR_PROMPT,
-              messages: [
-                {
-                  role: 'user',
-                  content: [
-                    {
-                      type: 'text',
-                      text: `用户的复刻要求：${prompt}\n\n失败的 R 代码：\n\`\`\`r\n${code}\n\`\`\`\n\nstderr：\n${truncate(run.stderr || run.error || '', 6000)}\n\nstdout：\n${truncate(run.stdout, 2000)}\n\n请返回修复后的完整脚本。`,
-                    },
-                  ],
-                },
-              ],
-              maxTokens: 32768,
-              ...(effortFor(model, 'low') === undefined ? {} : { reasoningEffort: effortFor(model, 'low') }),
-            },
-            controller.signal,
-          )
-          const repaired = extractCode(repairText)
-          if (repaired.code && repaired.code !== code) {
-            code = repaired.code
-            stream.send({ type: 'code', code, repaired: true })
-            stream.send({ type: 'status', phase: 'running-repair' })
-            run = await runner.run(code, {
-              signal: controller.signal,
-              timeoutSeconds: body.timeoutSeconds,
-              canvas,
-              onInstall: (packages) => stream.send({ type: 'status', phase: 'installing', packages }),
-            })
-            stream.send({ type: 'run', run, repaired: true })
-          }
-        } catch (error) {
-          stream.send({ type: 'warning', message: `自动修复没有完成：${String(error?.message ?? error)}` })
-        }
-      }
+      run = await renderPlot(code)
+      if (controller.signal.aborted) throw new Error('已停止生成')
+      const repaired = await repairPlot(code, run)
+      const changed = repaired.code !== code
+      code = repaired.code
+      run = repaired.run
+      if (changed) stream.send({ type: 'code', code, repaired: true })
+      stream.send({ type: 'run', run, ...(changed ? { repaired: true } : {}) })
     } else if (code && !settings.autoRun) {
       stream.send({ type: 'status', phase: 'ready' })
     }
@@ -2265,7 +2235,6 @@ async function handleChat(req, res, services) {
     // Review only successful renders with a reference and a vision-capable model.
     // Two edits maximum; the final render is reviewed once more without another edit.
     const visualReview = { rounds: [], versions: [], passed: false }
-    let reviewAborted = false
     if (settings.visualRefinement !== false && run?.ok && run.plots?.length && refs.length && model.vision !== false) {
       let best = { code, run, title, metadata: { ...metadata }, reviewIndex: undefined }
       let candidatePending = false
@@ -2294,7 +2263,7 @@ async function handleChat(req, res, services) {
               reviewContent.push({ type: 'text', text: `PREVIOUS ACCEPTED RENDER: ${plot.name}` }, { type: 'image', attachment })
             }
           }
-          const reviewRequest = {
+          let reviewRequest = {
             provider: model.provider, model: model.model, system: REVIEW_PROMPT,
             messages: [{ role: 'user', content: reviewContent }], maxTokens: 32768,
           }
@@ -2309,21 +2278,21 @@ async function handleChat(req, res, services) {
               // Only format failures get a corrective request; transport/R failures use existing fallbacks.
               if (!(error instanceof ReviewFormatError) || attempt === 1) throw error
               visualReview.formatRetries = (visualReview.formatRetries || 0) + 1
-              reviewRequest.messages = [
-                { role: 'user', content: reviewContent },
-                { role: 'assistant', content: [{ type: 'text', text: response.slice(0, 128 * 1024) }] },
-                { role: 'user', content: [{ type: 'text', text: `Your response failed format validation:\n${error.issues.map(issue => `- ${issue}`).join('\n')}\nReturn the complete corrected response, not a patch or explanation. Use one fenced json block containing pass, comparison, differences and optional metadata. Put the complete R script in a separate fenced r block when pass=false. Keep the same reference images, current render and previous accepted render; do not invent a passing verdict to satisfy validation.` }] },
-              ]
+              // Regenerate with the original evidence in one user message. Some providers
+              // require replay state for assistant turns and cannot reuse synthetic ones.
+              reviewRequest = {
+                ...reviewRequest,
+                messages: [{ role: 'user', content: [...reviewContent, {
+                  type: 'text',
+                  text: `The previous response failed format validation:\n${error.issues.map(issue => `- ${issue}`).join('\n')}\nReview the same images and return a complete response. Use one fenced json block containing pass, comparison, differences and optional metadata. Put the complete R script in a separate fenced r block when pass=false.`,
+                }] }],
+              }
             }
           }
           if (controller.signal.aborted) throw new Error('已停止生成')
           const accepted = !candidatePending || review.comparison === 'better'
           visualReview.rounds.push({ round, pass: review.pass, differences: review.differences, comparison: review.comparison || 'unknown', accepted })
-          if (!accepted) {
-            stream.send({ type: 'warning', message: '视觉微调未改善结果，已保留上一版。' })
-            reviewAborted = true
-            break
-          }
+          if (!accepted) break
           if (review.metadata) {
             const current = normalizeChartMetadata(review.metadata)
             if (current.title) { title = current.title; metadata.title = title }
@@ -2339,40 +2308,19 @@ async function handleChat(req, res, services) {
           }
           if (review.pass || round === 2 || review.code.trim() === code.trim()) break
           stream.send({ type: 'status', phase: 'refining', round: round + 1 })
-          let candidateCode = review.code.trim()
-          let candidateRun = await runner.run(candidateCode, {
-            signal: controller.signal,
-            timeoutSeconds: body.timeoutSeconds,
-            canvas,
-            onInstall: (packages) => stream.send({ type: 'status', phase: 'installing', packages }),
-          })
+          const candidateCode = review.code.trim()
+          const candidateRun = await renderPlot(candidateCode)
           if (controller.signal.aborted) throw new Error('已停止生成')
-          if (!candidateRun.ok && candidateRun.code === 'R_ERROR') {
-            stream.send({ type: 'status', phase: 'repairing' })
-            const repair = extractCode(await generate({
-              provider: model.provider, model: model.model, system: REPAIR_PROMPT,
-              messages: [{ role: 'user', content: [{ type: 'text', text: `${promptParts.join('\n\n')}\n\n视觉微调目标：${review.differences.join('; ')}\n\n失败代码：\n${candidateCode}\n\nstderr:\n${truncate(candidateRun.stderr, 6000)}` }] }],
-              maxTokens: 32768,
-            }, controller.signal))
-            if (repair.code && repair.code !== candidateCode) {
-              candidateCode = repair.code
-              candidateRun = await runner.run(candidateCode, { timeoutSeconds: body.timeoutSeconds, canvas, signal: controller.signal })
-            }
-          }
-          visualReview.versions.push({ code: candidateCode, run: reviewRunSummary(candidateRun) })
+          const candidate = await repairPlot(candidateCode, candidateRun, { differences: review.differences })
+          visualReview.versions.push({ code: candidate.code, run: reviewRunSummary(candidate.run) })
           if (controller.signal.aborted) throw new Error('已停止生成')
-          if (!candidateRun.ok || !candidateRun.plots?.length) {
-            stream.send({ type: 'warning', message: '视觉微调未成功出图，已保留上一轮可用结果。' })
-            reviewAborted = true
-            break
-          }
-          code = candidateCode
-          run = candidateRun
+          if (!candidate.run.ok || !candidate.run.plots?.length) break
+          code = candidate.code
+          run = candidate.run
           candidatePending = true
         } catch (error) {
           if (controller.signal.aborted) throw error
-          reviewAborted = true
-          stream.send({ type: 'warning', message: `视觉微调未完成，已保留可用结果：${String(error?.message ?? error)}` })
+          console.warn('[rcoder] Visual refinement stopped:', truncate(error?.message ?? error, 1000))
           break
         }
       }
@@ -2382,10 +2330,6 @@ async function handleChat(req, res, services) {
       title = best.title
       metadata = best.metadata
       visualReview.selectedRound = best.reviewIndex
-      // Soft delivery note only when review finished without pass; avoid stacking on abort warnings.
-      if (!visualReview.passed && !reviewAborted) {
-        stream.send({ type: 'warning', message: '仍有少量视觉差异，已返回当前可用版本，可继续对话调整。' })
-      }
     }
 
     if (controller.signal.aborted) throw new Error('已停止生成')

@@ -78,8 +78,6 @@ return RcoderSyntax.highlightR })()
       imageLimit: '最多添加 4 张图片，请先移除一张',
       receivedOutput: '已接收输出字符',
       refinementRound: '微调轮次',
-      reviewPassed: '视觉比对通过',
-      reviewImperfect: '仍有少量视觉差异（可展开）',
       morePlots: '另有 $1 张图',
       copyCode: '复制代码',
       collapse: '收起代码',
@@ -279,8 +277,6 @@ return RcoderSyntax.highlightR })()
       imageLimit: 'Up to 4 images; remove one first',
       receivedOutput: 'output characters received',
       refinementRound: 'Refinement round',
-      reviewPassed: 'Visual comparison passed',
-      reviewImperfect: 'Minor visual differences (expand)',
       morePlots: '+$1 more plot(s)',
       copyCode: 'Copy code',
       collapse: 'Collapse code',
@@ -496,8 +492,6 @@ return RcoderSyntax.highlightR })()
     "imageLimit": "画像は最大 4 枚です。先に 1 枚削除してください",
     "receivedOutput": "出力文字受信済み",
     "refinementRound": "調整回数",
-    "reviewPassed": "画像の比較に合格",
-    "reviewImperfect": "わずかな見た目の差あり（展開）",
     "morePlots": "他 $1 枚の図",
     "copyCode": "コードをコピー",
     "collapse": "コードを折りたたむ",
@@ -695,8 +689,6 @@ return RcoderSyntax.highlightR })()
     "imageLimit": "Máximo 4 imágenes. Quita una primero.",
     "receivedOutput": "caracteres recibidos",
     "refinementRound": "Iteración",
-    "reviewPassed": "Comparación visual aprobada",
-    "reviewImperfect": "Pequeñas diferencias visuales (expandir)",
     "morePlots": "+$1 imagen(es) más",
     "copyCode": "Copiar código",
     "collapse": "Contraer código",
@@ -894,8 +886,6 @@ return RcoderSyntax.highlightR })()
     "imageLimit": "4 images maximum. Retirez-en une d’abord.",
     "receivedOutput": "caractères reçus",
     "refinementRound": "Itération",
-    "reviewPassed": "Comparaison visuelle validée",
-    "reviewImperfect": "Légères différences visuelles (déplier)",
     "morePlots": "+$1 autre(s) image(s)",
     "copyCode": "Copier le code",
     "collapse": "Replier le code",
@@ -1093,8 +1083,6 @@ return RcoderSyntax.highlightR })()
     "imageLimit": "Maximal 4 Bilder. Zuerst eines entfernen.",
     "receivedOutput": "Zeichen empfangen",
     "refinementRound": "Überarbeitung",
-    "reviewPassed": "Visueller Vergleich bestanden",
-    "reviewImperfect": "Kleine visuelle Abweichungen (aufklappen)",
     "morePlots": "+$1 weitere Abbildung(en)",
     "copyCode": "Code kopieren",
     "collapse": "Code einklappen",
@@ -1292,8 +1280,6 @@ return RcoderSyntax.highlightR })()
     "imageLimit": "Максимум 4 изображения. Сначала удалите одно.",
     "receivedOutput": "символов получено",
     "refinementRound": "Итерация",
-    "reviewPassed": "Визуальная проверка пройдена",
-    "reviewImperfect": "Небольшие визуальные отличия (развернуть)",
     "morePlots": "Ещё $1 рис.",
     "copyCode": "Копировать код",
     "collapse": "Свернуть код",
@@ -1491,8 +1477,6 @@ return RcoderSyntax.highlightR })()
     "imageLimit": "Máximo de 4 imagens. Remova uma primeiro.",
     "receivedOutput": "caracteres recebidos",
     "refinementRound": "Iteração",
-    "reviewPassed": "Comparação visual aprovada",
-    "reviewImperfect": "Pequenas diferenças visuais (expandir)",
     "morePlots": "+$1 imagem(ns)",
     "copyCode": "Copiar código",
     "collapse": "Recolher código",
@@ -3020,9 +3004,6 @@ return RcoderSyntax.highlightR })()
             pending ? h(LiveStatus, { message, t }) : null,
             message.stopped ? h('span', null, t('stopped')) : null,
           ),
-          pending && message.reviewResult && !message.reviewResult.pass && (message.reviewResult.differences || []).length
-            ? h('div', { role: 'status', style: { marginBottom: 8, fontSize: 12, color: COLORS.sub, lineHeight: 1.45 } }, message.reviewResult.differences.join('；'))
-            : null,
           pending && (message.text || message.code) ? h('details', { style: { margin: '8px 0', border: `1px solid ${COLORS.border}`, borderRadius: 8, padding: '8px 12px', background: COLORS.layer2 } },
             h('summary', { style: { cursor: 'pointer', fontSize: 12, color: COLORS.sub } }, t('generationDetails')),
             h('div', { className: 'rcoder-scroll', style: { maxHeight: 220, overflowY: 'auto', marginTop: 8 } },
@@ -3033,18 +3014,6 @@ return RcoderSyntax.highlightR })()
           !pending && message.code ? h(CodeCard, { t, code: message.code, onRun: onRun ? () => onRun(message) : undefined, running }) : null,
           message.run || message.runPending ? h(RunCard, { t, run: message.run, running: message.runPending, messageId: message.id, onOpenImage }) : null,
           message.phase === 'ready' && message.code && !message.run ? h('div', { style: { marginTop: 8, fontSize: 12.5, color: COLORS.sub } }, t('runSkipped')) : null,
-          !pending && message.reviewResult
-            ? message.reviewResult.pass
-              ? h('div', { role: 'status', style: { marginTop: 8, fontSize: 12, color: COLORS.success } }, t('reviewPassed'))
-              : (message.reviewResult.differences || []).length
-                ? h(
-                    'details',
-                    { style: { marginTop: 8, fontSize: 12, color: COLORS.sub, lineHeight: 1.45 } },
-                    h('summary', { style: { cursor: 'pointer', color: COLORS.sub } }, t('reviewImperfect')),
-                    h('div', { style: { marginTop: 6 } }, message.reviewResult.differences.join('；')),
-                  )
-                : null
-            : null,
           message.warnings && message.warnings.length
             ? h(
                 'div',
@@ -5955,8 +5924,6 @@ return RcoderSyntax.highlightR })()
                     appendDelta(event.text || '')
                   } else if (event.type === 'progress') {
                     updateAssistant(assistantId, () => ({ outputChars: event.chars || 0 }))
-                  } else if (event.type === 'review') {
-                    updateAssistant(assistantId, () => ({ reviewResult: { pass: event.pass, differences: event.differences || [] } }))
                   } else if (event.type === 'reset') {
                     deltaRef.current = ''
                     updateAssistant(assistantId, () => ({
@@ -5988,9 +5955,6 @@ return RcoderSyntax.highlightR })()
                     const message = event.message || {}
                     const finalMessage = {
                       ...message,
-                      reviewResult: message.visualReview?.selectedRound === undefined
-                        ? message.visualReview?.rounds?.slice(-1)[0]
-                        : message.visualReview?.rounds?.[message.visualReview.selectedRound],
                       // Build before scheduling React state updates, so persistence never gets undefined.
                       warnings: streamedWarnings.length ? [...new Set(streamedWarnings)] : undefined,
                       id: assistantId,
