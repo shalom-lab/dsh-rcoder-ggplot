@@ -282,7 +282,7 @@ function selectRenderablePlots(plots) {
     const match = dataUrl.match(/^data:image\/png;base64,(.+)$/s)
     return !match || !isNearBlankPng(Buffer.from(match[1], 'base64'))
   })
-  return kept.length ? kept : list.slice(-1)
+  return kept
 }
 
 function rasterSize(bytes) {
@@ -700,7 +700,7 @@ function createInstaller(detector, settingsStore) {
       cache = { at: Date.now(), value }
       return value
     },
-    async install(names, settings) {
+    async install(names, settings, signal) {
       const packages = normalise(names)
       if (!packages.length) return { ok: false, error: '没有有效的 R 包名。', packages: [] }
       const status = await detector.status(settings)
@@ -712,11 +712,12 @@ function createInstaller(detector, settingsStore) {
       const literals = packages.map((name) => JSON.stringify(name)).join(', ')
       const code = `install.packages(c(${literals}), repos = ${JSON.stringify(mirror)}, quiet = TRUE)`
       const started = Date.now()
-      const result = await runProcess(status.script, ['-e', code], { timeout: 10 * 60 * 1000 })
+      const result = await runProcess(status.script, ['-e', code], { timeout: 10 * 60 * 1000, signal })
+      signal?.throwIfAborted()
       const check = await runProcess(
         status.script,
         ['-e', `cat(all(vapply(c(${literals}), function(p) p %in% rownames(installed.packages()), logical(1))))`],
-        { timeout: 60000 },
+        { timeout: 60000, signal },
       )
       const verified = check.code === 0 && check.stdout.trim().toUpperCase() === 'TRUE'
       cache = { at: 0, value: undefined }
@@ -803,7 +804,7 @@ cat("PREVIEW\n")
 print(utils::head(df, 8))
 `
 
-async function inspectDataFile(saved, detector, installer, settings) {
+async function inspectDataFile(saved, detector, installer, settings, signal) {
   if (['txt', 'md'].includes(saved.extension)) {
     const bytes = await fs.readFile(saved.path)
     let text = bytes.toString('utf8')
@@ -826,12 +827,12 @@ async function inspectDataFile(saved, detector, installer, settings) {
   const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'rcoder-inspect-'))
   const scriptFile = path.join(dir, 'inspect.R')
   await fs.writeFile(scriptFile, DATA_INSPECT_SCRIPT, 'utf8')
-  const runInspect = () => runProcess(status.script, [scriptFile, saved.path, saved.extension], { timeout: 60000 })
+  const runInspect = () => runProcess(status.script, [scriptFile, saved.path, saved.extension], { timeout: 60000, signal })
   try {
     let result = await runInspect()
     if (result.code !== 0 && ['xlsx', 'xls'].includes(saved.extension)) {
       if (settings.autoInstall !== false && /no package called [‘'"]readxl[’'"]/i.test(`${result.stdout}\n${result.stderr}`)) {
-        await installer.install(['readxl'], settings)
+        await installer.install(['readxl'], settings, signal)
         result = await runInspect()
       }
     }
@@ -938,7 +939,7 @@ function createRunner(detector, settingsStore, installer) {
         if (!missing.length) break
         attempts += 1
         options.onInstall?.(missing)
-        const install = await installer.install(missing, settings)
+        const install = await installer.install(missing, settings, options.signal)
         result = { ...result, install }
         if (!install.ok) break
         const rerun = await execute(code, settings, options)
@@ -2044,6 +2045,7 @@ async function handleChat(req, res, services) {
   }
   const controller = new AbortController()
   const stream = openStream(res)
+  res.once('close', () => { if (!res.writableEnded) controller.abort() })
   activeChats.set(conversationId, controller)
   let selectedModel
   // Progress reports observable output only; no fabricated model thoughts.
@@ -2076,15 +2078,17 @@ async function handleChat(req, res, services) {
       .filter((dataUrl) => dataUrl.startsWith('data:image/'))
     const dataProfiles = []
     for (const file of incomingData) {
+      controller.signal.throwIfAborted()
       try {
         const saved = await saveDataFile(conversationId, file)
-        const inspected = await inspectDataFile(saved, detector, installer, settings)
+        const inspected = await inspectDataFile(saved, detector, installer, settings, controller.signal)
         dataProfiles.push(inspected)
         if (inspected.error) stream.send({ type: 'warning', message: `${saved.name} 读取失败：${inspected.error}` })
       } catch (error) {
         stream.send({ type: 'warning', message: `数据文件保存失败：${String(error?.message ?? error)}` })
       }
     }
+    controller.signal.throwIfAborted()
     const publicData = dataProfiles.map(({ preview, ...file }) => file)
     if (publicData.length) stream.send({ type: 'data', files: publicData })
     conversations.append(conversationId, {
@@ -2230,9 +2234,22 @@ async function handleChat(req, res, services) {
       onInstall: (packages) => stream.send({ type: 'status', phase: 'installing', packages }),
     })
     let repairAttempts = 0
+    let retriedEmpty = false
     const repairPlot = async (plotCode, plotRun, { differences = [] } = {}) => {
       const attemptedScripts = new Set([plotCode.trim()])
-      while (!plotRun.ok && plotRun.code === 'R_ERROR' && repairAttempts < MAX_R_REPAIR_ATTEMPTS) {
+      let previousError = ''
+      while (repairAttempts < MAX_R_REPAIR_ATTEMPTS) {
+        const empty = plotRun.ok && !plotRun.plots?.length
+        if (empty) {
+          // A text-only analysis can legitimately produce just stdout.
+          if (retriedEmpty || (!refs.length && plotRun.stdout?.trim() && !/图|plot|chart|graph|ggplot|绘制|可视化/i.test(prompt + '\n' + plotCode))) break
+          retriedEmpty = true
+        } else {
+          if (plotRun.ok || plotRun.code !== 'R_ERROR') break
+          const diagnostic = (plotRun.stderr || plotRun.error || '').trim()
+          if (diagnostic && diagnostic === previousError) break
+          previousError = diagnostic
+        }
         if (controller.signal.aborted) throw new Error('已停止生成')
         repairAttempts += 1
         stream.send({ type: 'status', phase: 'repairing' })
@@ -2244,6 +2261,7 @@ async function handleChat(req, res, services) {
             messages: [{ role: 'user', content: [{
               type: 'text',
               text: [...promptParts,
+                empty ? 'The script finished without a visible chart. Render the plot on the existing device, using the correct print or draw call. Do not open another device.' : '',
                 differences.length ? `视觉微调目标：${differences.join('; ')}` : '',
                 `修复尝试 ${repairAttempts}/${MAX_R_REPAIR_ATTEMPTS}。请改正本次 R 报错并返回完整脚本。\n\n失败的 R 代码：\n\`\`\`r\n${plotCode}\n\`\`\`\n\nstderr：\n${truncate(plotRun.stderr || plotRun.error, 6000)}\n\nstdout：\n${truncate(plotRun.stdout, 2000)}`,
               ].filter(Boolean).join('\n\n'),
@@ -2252,11 +2270,12 @@ async function handleChat(req, res, services) {
             ...(effortFor(model, 'low') === undefined ? {} : { reasoningEffort: effortFor(model, 'low') }),
           }, controller.signal)
           const revised = extractCode(repairText).code
-          if (!revised || attemptedScripts.has(revised)) continue
-          attemptedScripts.add(revised)
+          if (!revised || attemptedScripts.has(revised.trim())) break
+          attemptedScripts.add(revised.trim())
           stream.send({ type: 'status', phase: 'running-repair' })
           const revisedRun = await renderPlot(revised)
           if (controller.signal.aborted) throw new Error('已停止生成')
+          if (empty && (!revisedRun.ok || !revisedRun.plots?.length)) break
           plotCode = revised
           plotRun = revisedRun
         } catch (error) {
@@ -2298,7 +2317,9 @@ async function handleChat(req, res, services) {
           for (const ref of refs) {
             reviewContent.push({ type: 'text', text: 'REFERENCE IMAGE' }, { type: 'image', attachment: ref })
           }
-          // Prefer the primary (usually sole) render page after blank-page filtering.
+          if (run.plots.length > 2 || best.run.plots.length > 2) {
+            reviewContent.push({ type: 'text', text: 'Only the first two pages of each multi-page result are shown. Preserve the remaining pages and their plotting code.' })
+          }
           for (const plot of run.plots.slice(0, 2)) {
             const match = plot.dataUrl.match(/^data:([^;]+);base64,(.+)$/s)
             if (!match) throw new Error('无法读取渲染图片')
@@ -2393,6 +2414,7 @@ async function handleChat(req, res, services) {
       category: metadata.category || '未分类',
       tags: metadata.tags,
       code,
+      canvas,
       run: run ? { ...run, plots: run.plots } : undefined,
       visualReview: visualReview.versions.length ? visualReview : undefined,
     }

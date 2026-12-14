@@ -21,6 +21,13 @@ return RcoderSyntax.highlightR })()
 
     const ZH = {
       uiLanguage: 'zh',
+      storageWarning: "本地存储不可用或保存失败。请在离开前导出对话并下载作品。",
+      streamInterrupted: "回复中断，请重试。",
+      localPathWarning: "投稿代码包含本地路径，请改为相对路径并检查隐私信息。",
+      submissionCode: "投稿用 R 代码（修改不影响原作品）",
+      dataNotice: "文件保存在本机。文件路径、列名和部分内容会发给所选模型。",
+      cacheIncomplete: "部分内容未能缓存，可刷新重试。",
+      runNotice: "生成的 R 代码以你的本机权限运行。可在设置中关闭自动运行和自动安装。",
       defaultImagePrompt: '请复刻这张图。',
       defaultDataPrompt: '请分析这份数据。',
       chatTab: '对话',
@@ -220,6 +227,13 @@ return RcoderSyntax.highlightR })()
 
     const EN = {
       uiLanguage: 'en',
+      storageWarning: "Local storage is unavailable or a save failed. Export the chat and download your charts before leaving.",
+      streamInterrupted: "Response interrupted. Please retry.",
+      localPathWarning: "Replace local paths with relative paths and check for private data before submitting.",
+      submissionCode: "R code for submission (original unchanged)",
+      dataNotice: "Files stay local. Paths, column names and previews go to the selected model.",
+      cacheIncomplete: "Some items could not be cached. Refresh to retry.",
+      runNotice: "R code runs with your local permissions. Settings let you disable automatic execution and package installation.",
       defaultImagePrompt: 'Please recreate this chart.',
       defaultDataPrompt: 'Please analyze this data file.',
       chatTab: 'Chat',
@@ -629,6 +643,13 @@ return RcoderSyntax.highlightR })()
     "characters": "文字",
     "exportConversation": "チャットをエクスポート (.md)",
     "exportFailed": "エクスポートに失敗しました。再試行してください。",
+    "storageWarning": "保存できません。閉じる前にチャットと図を保存してください。",
+    "streamInterrupted": "応答が中断されました。再試行してください。",
+    "localPathWarning": "ローカルパスを相対パスに変更し、個人情報を確認してください。",
+    "submissionCode": "投稿用 R コード（原本は変更されません）",
+    "dataNotice": "ファイルはローカルに保存され、パス・列名・抜粋は選択したモデルに送信されます。",
+    "cacheIncomplete": "一部を保存できませんでした。更新して再試行してください。",
+    "runNotice": "R はユーザー権限で動作します。自動実行と自動インストールは設定で無効にできます。",
     "uiLanguage": "ja",
     "nav": "Rcoder 作図",
     "title": "Rcoder 作図",
@@ -826,6 +847,13 @@ return RcoderSyntax.highlightR })()
     "characters": "caracteres",
     "exportConversation": "Exportar chat (.md)",
     "exportFailed": "No se pudo exportar. Inténtalo de nuevo.",
+    "storageWarning": "No se pudo guardar. Exporta el chat y descarga los gráficos antes de salir.",
+    "streamInterrupted": "Respuesta interrumpida. Vuelve a intentarlo.",
+    "localPathWarning": "Usa rutas relativas y comprueba si hay datos privados.",
+    "submissionCode": "Código R para enviar (sin cambiar el original)",
+    "dataNotice": "El archivo queda en tu equipo. El modelo recibe la ruta, las columnas y una muestra.",
+    "cacheIncomplete": "No se pudo guardar todo en caché. Actualiza para reintentar.",
+    "runNotice": "R usa tus permisos locales. Puedes desactivar la ejecución e instalación automáticas en ajustes.",
     "uiLanguage": "es",
     "nav": "Rcoder Gráficos",
     "title": "Rcoder Gráficos",
@@ -1023,6 +1051,13 @@ return RcoderSyntax.highlightR })()
     "characters": "caractères",
     "exportConversation": "Exporter la discussion (.md)",
     "exportFailed": "Échec de l’exportation. Réessayez.",
+    "storageWarning": "Échec de l’enregistrement. Exportez la discussion et téléchargez les graphiques avant de quitter.",
+    "streamInterrupted": "Réponse interrompue. Réessayez.",
+    "localPathWarning": "Utilisez des chemins relatifs et vérifiez les données privées.",
+    "submissionCode": "Code R à soumettre (original inchangé)",
+    "dataNotice": "Le fichier reste local. Le modèle reçoit le chemin, les noms de colonnes et un extrait.",
+    "cacheIncomplete": "Cache incomplet. Actualisez pour réessayer.",
+    "runNotice": "R utilise vos droits locaux. Désactivez l’exécution et l’installation automatiques dans les paramètres si besoin.",
     "uiLanguage": "fr",
     "nav": "Rcoder Graphiques",
     "title": "Rcoder Graphiques",
@@ -1220,6 +1255,13 @@ return RcoderSyntax.highlightR })()
     "characters": "Zeichen",
     "exportConversation": "Chat exportieren (.md)",
     "exportFailed": "Export fehlgeschlagen. Bitte erneut versuchen.",
+    "storageWarning": "Speichern fehlgeschlagen. Vor dem Verlassen Chat exportieren und Diagramme herunterladen.",
+    "streamInterrupted": "Antwort unterbrochen. Bitte erneut versuchen.",
+    "localPathWarning": "Relative Pfade verwenden und auf private Daten prüfen.",
+    "submissionCode": "R-Code zur Einreichung (Original bleibt erhalten)",
+    "dataNotice": "Dateien bleiben lokal. Pfade, Spaltennamen und Auszüge gehen an das gewählte Modell.",
+    "cacheIncomplete": "Cache unvollständig. Zum Wiederholen aktualisieren.",
+    "runNotice": "R läuft mit Ihren lokalen Rechten. Automatische Ausführung und Installation lassen sich in den Einstellungen deaktivieren.",
     "uiLanguage": "de",
     "nav": "Rcoder Diagramme",
     "title": "Rcoder Diagramme",
@@ -1417,6 +1459,13 @@ return RcoderSyntax.highlightR })()
     "characters": "символов",
     "exportConversation": "Экспорт чата (.md)",
     "exportFailed": "Ошибка экспорта. Повторите попытку.",
+    "storageWarning": "Не удалось сохранить. Перед выходом экспортируйте чат и скачайте графики.",
+    "streamInterrupted": "Ответ прерван. Повторите попытку.",
+    "localPathWarning": "Используйте относительные пути и проверьте личные данные.",
+    "submissionCode": "Код R для публикации (оригинал не изменится)",
+    "dataNotice": "Файлы хранятся локально. Модель получает пути, имена столбцов и фрагменты данных.",
+    "cacheIncomplete": "Не всё сохранено в кэше. Обновите для повтора.",
+    "runNotice": "R использует ваши локальные права. Автозапуск и установку пакетов можно отключить в настройках.",
     "uiLanguage": "ru",
     "nav": "Rcoder Графики",
     "title": "Rcoder Графики",
@@ -1614,6 +1663,13 @@ return RcoderSyntax.highlightR })()
     "characters": "caracteres",
     "exportConversation": "Exportar conversa (.md)",
     "exportFailed": "Falha na exportação. Tente novamente.",
+    "storageWarning": "Falha ao salvar. Exporte a conversa e baixe os gráficos antes de sair.",
+    "streamInterrupted": "Resposta interrompida. Tente novamente.",
+    "localPathWarning": "Use caminhos relativos e verifique se há dados privados.",
+    "submissionCode": "Código R para envio (original mantido)",
+    "dataNotice": "Arquivos ficam no dispositivo. O modelo recebe caminhos, nomes de colunas e amostras.",
+    "cacheIncomplete": "Cache incompleto. Atualize para tentar novamente.",
+    "runNotice": "O R usa suas permissões locais. Desative a execução e a instalação automáticas nas configurações.",
     "uiLanguage": "pt",
     "nav": "Rcoder Gráficos",
     "title": "Rcoder Gráficos",
@@ -3020,7 +3076,7 @@ return RcoderSyntax.highlightR })()
           !pending && message.text ? h(RichText, { text: message.text, tone: message.error ? 'error' : undefined }) : null,
           !pending && message.code ? h(CodeCard, { t, code: message.code, onRun: onRun ? () => onRun(message) : undefined, running }) : null,
           message.run || message.runPending ? h(RunCard, { t, run: message.run, running: message.runPending, messageId: message.id, onOpenImage }) : null,
-          message.phase === 'ready' && message.code && !message.run ? h('div', { style: { marginTop: 8, fontSize: 12.5, color: COLORS.sub } }, t('runSkipped')) : null,
+          !pending && message.code && !message.run && !message.runPending && !message.error && !message.stopped ? h('div', { style: { marginTop: 8, fontSize: 12.5, color: COLORS.sub } }, t('runSkipped')) : null,
           message.warnings && message.warnings.length
             ? h(
                 'div',
@@ -3812,9 +3868,13 @@ return RcoderSyntax.highlightR })()
     const DB_VERSION = 1
     const memoryDb = { conversations: new Map(), messages: new Map() }
     let dbPromise
+    const storageListeners = new Set()
+    function reportStorageFailure() {
+      for (const listener of storageListeners) listener()
+    }
 
     function openDb() {
-      if (typeof indexedDB === 'undefined') return Promise.resolve(null)
+      if (typeof indexedDB === 'undefined') { reportStorageFailure(); return Promise.resolve(null) }
       if (!dbPromise) {
         dbPromise = new Promise((resolve) => {
           let request
@@ -3840,7 +3900,7 @@ return RcoderSyntax.highlightR })()
           request.onblocked = () => resolve(null)
         })
       }
-      return dbPromise
+      return dbPromise.then(db => { if (!db) reportStorageFailure(); return db })
     }
 
     function idbRequest(request) {
@@ -3866,6 +3926,7 @@ return RcoderSyntax.highlightR })()
         const items = await idbRequest(transaction.objectStore('conversations').getAll())
         return (items || []).sort((a, b) => b.updatedAt - a.updatedAt)
       } catch {
+        reportStorageFailure()
         return []
       }
     }
@@ -3883,21 +3944,73 @@ return RcoderSyntax.highlightR })()
         const items = await idbRequest(index.getAll(IDBKeyRange.only(conversationId)))
         return (items || []).sort((a, b) => a.time - b.time)
       } catch {
+        reportStorageFailure()
         return []
       }
     }
 
-    async function dbPutConversation(meta) {
+    // Each turn and its sidebar summary share one transaction. Only a full restore replaces history.
+    async function writeMessages(conversationId, messages, meta, { replace = false, remove = [] } = {}) {
+      const records = messages.map(message => {
+        const record = { ...message, conversationId, id: message.id || newId(), time: message.time || Date.now(),
+          pending: false, phase: '', runPending: false }
+        delete record.delta
+        return record
+      })
       const db = await openDb()
       if (!db) {
-        memoryDb.conversations.set(meta.id, meta)
+        if (replace) {
+          for (const [key, item] of memoryDb.messages) {
+            if (item.conversationId === conversationId) memoryDb.messages.delete(key)
+          }
+        }
+        for (const key of remove) memoryDb.messages.delete(key)
+        for (const record of records) memoryDb.messages.set(record.id, record)
+        if (meta) memoryDb.conversations.set(conversationId, meta)
         return
       }
       try {
-        const transaction = db.transaction('conversations', 'readwrite')
-        transaction.objectStore('conversations').put(meta)
-        await idbDone(transaction)
-      } catch {}
+        const tx = db.transaction(['messages', 'conversations'], 'readwrite')
+        const store = tx.objectStore('messages')
+        const put = () => {
+          if (meta) tx.objectStore('conversations').put(meta)
+          for (const key of remove) store.delete(key)
+          for (const record of records) store.put(record)
+        }
+        if (replace) {
+          const keys = store.index('conversationId').getAllKeys(IDBKeyRange.only(conversationId))
+          keys.onsuccess = () => {
+            for (const key of keys.result) store.delete(key)
+            put()
+          }
+        } else put()
+        await idbDone(tx)
+      } catch { reportStorageFailure() }
+    }
+
+    async function dbPutConversation(meta) {
+      await writeMessages(meta.id, [], meta)
+    }
+
+    // Late R results may only patch a still-existing message with the same code.
+    async function dbUpdateRun(conversationId, message, run) {
+      const patch = (current, save) => {
+        if (current?.conversationId === conversationId && current.code === message.code) {
+          save({ ...current, run, runPending: false })
+        }
+      }
+      const db = await openDb()
+      if (!db) {
+        patch(memoryDb.messages.get(message.id), record => memoryDb.messages.set(record.id, record))
+        return
+      }
+      try {
+        const tx = db.transaction('messages', 'readwrite')
+        const store = tx.objectStore('messages')
+        const request = store.get(message.id)
+        request.onsuccess = () => patch(request.result, record => store.put(record))
+        await idbDone(tx)
+      } catch { reportStorageFailure() }
     }
 
     async function dbDeleteConversation(conversationId) {
@@ -3910,80 +4023,15 @@ return RcoderSyntax.highlightR })()
         return
       }
       try {
-        const read = db.transaction('messages', 'readonly')
-        const readIndex = read.objectStore('messages').index('conversationId')
-        const keys = await idbRequest(readIndex.getAllKeys(IDBKeyRange.only(conversationId)))
-        const transaction = db.transaction(['conversations', 'messages'], 'readwrite')
-        transaction.objectStore('conversations').delete(conversationId)
-        const store = transaction.objectStore('messages')
-        for (const key of keys) store.delete(key)
-        await idbDone(transaction)
-      } catch {}
-    }
-
-    async function dbPutMessage(conversationId, message) {
-      const record = {
-        ...message,
-        conversationId,
-        id: message.id || newId(),
-        time: message.time || Date.now(),
-        pending: false,
-        phase: '',
-        runPending: false,
-      }
-      delete record.delta
-      const db = await openDb()
-      if (!db) {
-        memoryDb.messages.set(record.id, record)
-        return
-      }
-      try {
-        const transaction = db.transaction('messages', 'readwrite')
-        transaction.objectStore('messages').put(record)
-        await idbDone(transaction)
-      } catch {}
-    }
-
-    async function dbReplaceMessages(conversationId, messages) {
-      const db = await openDb()
-      if (!db) {
-        for (const [id, message] of memoryDb.messages) {
-          if (message.conversationId === conversationId) memoryDb.messages.delete(id)
+        const tx = db.transaction(['conversations', 'messages'], 'readwrite')
+        const store = tx.objectStore('messages')
+        const keys = store.index('conversationId').getAllKeys(IDBKeyRange.only(conversationId))
+        keys.onsuccess = () => {
+          for (const key of keys.result) store.delete(key)
+          tx.objectStore('conversations').delete(conversationId)
         }
-        for (const message of messages) {
-          const record = {
-            ...message,
-            conversationId,
-            id: message.id || newId(),
-            time: message.time || Date.now(),
-            pending: false,
-            phase: '',
-            runPending: false,
-          }
-          memoryDb.messages.set(record.id, record)
-        }
-        return
-      }
-      try {
-        const read = db.transaction('messages', 'readonly')
-        const readIndex = read.objectStore('messages').index('conversationId')
-        const keys = await idbRequest(readIndex.getAllKeys(IDBKeyRange.only(conversationId)))
-        const transaction = db.transaction('messages', 'readwrite')
-        const store = transaction.objectStore('messages')
-        for (const key of keys) store.delete(key)
-        for (const message of messages) {
-          store.put({
-            ...message,
-            conversationId,
-            id: message.id || newId(),
-            time: message.time || Date.now(),
-            pending: false,
-            phase: '',
-            runPending: false,
-          })
-        }
-        await idbDone(transaction)
-      } catch {}
+        await idbDone(tx)
+      } catch { reportStorageFailure() }
     }
 
     function conversationMeta(id, messages, previous) {
@@ -4002,8 +4050,7 @@ return RcoderSyntax.highlightR })()
 
     async function persistConversation(conversationId, messages, previousMeta) {
       const meta = conversationMeta(conversationId, messages, previousMeta)
-      await dbPutConversation(meta)
-      await dbReplaceMessages(conversationId, messages)
+      await writeMessages(conversationId, messages, meta, { replace: true })
       return meta
     }
 
@@ -4607,10 +4654,18 @@ return RcoderSyntax.highlightR })()
       )
     }
 
+    // Check the actual submission, including file paths in comments. Keep the original script intact.
+    function hasLocalPath(code) {
+      const windows = /(?:^|[\s"'(=,])(?:[a-z]:[\\/]|\\{2,}[^\\\s]+\\)/im
+      const unix = /(?:^|[\s"'(=,])(?:~[\\/]|\/(?![\/\s])[^"'\r\n]*\/)[^\s"']/im
+      return windows.test(code) || unix.test(code) || /\bfile:\/\/|\.rcoder[\\/]data[\\/]/i.test(code)
+    }
+
     async function submitChartToLibrary({ plot, title, category, tags, code, submitter, model = '' }, t) {
       title = title.trim()
       category = category.trim()
       submitter = submitter.trim()
+      if (hasLocalPath(code)) throw new Error(t('localPathWarning'))
       if (nicknameLength(submitter) > 12) throw new Error(t('nicknameTooLong'))
       const keywords = [...new Set(tags.split(/[,，;；\n]/).map((tag) => tag.trim()).filter(Boolean))]
       if (!title || title.length > 10 || !category || category.length > 40 || !code.trim() || new TextEncoder().encode(code).length > 128 * 1024 || keywords.length > 3 || keywords.some((tag) => tag.length > 40)) throw new Error(t('submitFieldsInvalid'))
@@ -4649,6 +4704,8 @@ return RcoderSyntax.highlightR })()
       const [category, setCategory] = React.useState(artifact.category || t('uncategorized'))
       const [tags, setTags] = React.useState(() => (artifact.tags || []).join(', '))
       const [submitter] = React.useState(readNickname)
+      const [submissionCode, setSubmissionCode] = React.useState(artifact.code || '')
+      const localPath = hasLocalPath(submissionCode)
       const [plotIndex, setPlotIndex] = React.useState(0)
       const [busy, setBusy] = React.useState(false)
       const [result, setResult] = React.useState(null)
@@ -4661,7 +4718,7 @@ return RcoderSyntax.highlightR })()
         setBusy(true)
         setError('')
         try {
-          const response = await submitChartToLibrary({ plot, title, category, tags, code: artifact.code, submitter, model: modelName(artifact.model) }, t)
+          const response = await submitChartToLibrary({ plot, title, category, tags, code: submissionCode, submitter, model: modelName(artifact.model) }, t)
           setResult(response)
         } catch (cause) { setError(String(cause?.message || cause)) }
         finally { inFlight.current = false; setBusy(false) }
@@ -4672,11 +4729,15 @@ return RcoderSyntax.highlightR })()
       return h(Modal, {
         t, open: true, title: t('submitChart'), subtitle: t('submitChartHint'), width: 540,
         onClose: () => { if (!inFlight.current) onClose() },
-        footer: h(Button, { variant: 'primary', disabled: disabled || !title.trim() || !category.trim(), onClick: () => void submit() }, busy ? t('submitting') : result ? t('submitted') : t('submit')),
+        footer: h(Button, { variant: 'primary', disabled: disabled || localPath || !submissionCode.trim() || !title.trim() || !category.trim(), onClick: () => void submit() }, busy ? t('submitting') : result ? t('submitted') : t('submit')),
       }, h('div', { style: { display: 'grid', gap: 12 } },
         h('img', { ...imageMenuProps(t), src: plot?.dataUrl, alt: title, style: { width: '100%', maxHeight: 200, objectFit: 'contain', background: '#ffffff', borderRadius: 7 } }),
         artifact.plots.length > 1 ? h('label', null, t('image'), h('select', { value: plotIndex, disabled, onChange: (event) => setPlotIndex(Number(event.target.value)), style }, artifact.plots.map((item, index) => h('option', { key: index, value: index }, item.name || `${t('image')} ${index + 1}`)))) : null,
-        h('details', null, h('summary', { style: { cursor: 'pointer', fontSize: 12, color: COLORS.sub } }, t('code')), h('pre', { style: { maxHeight: 180, overflow: 'auto', fontFamily: MONO, fontSize: 11.5, whiteSpace: 'pre-wrap' } }, artifact.code)),
+        localPath ? h('div', { role: 'alert', style: { color: COLORS.warn, fontSize: 12 } }, t('localPathWarning')) : null,
+        h('details', { open: hasLocalPath(artifact.code) || undefined },
+          h('summary', { style: { cursor: 'pointer', fontSize: 12, color: COLORS.sub } }, t('submissionCode')),
+          h('textarea', { value: submissionCode, disabled, spellCheck: false, 'aria-label': t('submissionCode'),
+            onChange: event => setSubmissionCode(event.target.value), style: { ...style, padding: 8, height: 145, fontFamily: MONO, fontSize: 12 } })),
         artifact.model ? h('div', { style: { fontSize: 12, color: COLORS.sub, overflowWrap: 'anywhere' } }, `${t('model')}: ${modelName(artifact.model)}`) : null,
         field(t('chartTitle'), title, setTitle, 10),
         field(t('chartCategory'), category, setCategory, 40),
@@ -5308,31 +5369,36 @@ return RcoderSyntax.highlightR })()
       } finally { db.close() }
     }
 
-    async function syncCommunityCache(cached, signal) {
+    async function syncCommunityCache(cached, signal, onWarning = () => {}) {
       const rows = await fetchPublicCharts(signal)
       const previous = new Map((cached?.items || []).map(item => [item.id, item]))
-      // R2 keys are immutable per submission. Reuse image bytes when the URL is unchanged.
-      const items = []
-      for (const row of rows) {
-        signal.throwIfAborted()
+      const items = rows.map(row => {
         const old = previous.get(row.id)
-        let imageDataUrl = old?.r2_url === row.r2_url ? old.imageDataUrl : null
-        if (!imageDataUrl) {
-          const response = await fetch(row.r2_url, { signal: AbortSignal.any([signal, AbortSignal.timeout(30000)]) })
-          if (!response.ok) throw new Error('Community image request failed')
-          const blob = await response.blob()
-          if (!['image/png', 'image/jpeg', 'image/webp'].includes(blob.type) || !blob.size || blob.size > 2 * 1024 * 1024) throw new Error('Invalid community image')
-          imageDataUrl = await new Promise((resolve, reject) => {
-            const reader = new FileReader()
-            reader.onload = () => resolve(reader.result)
-            reader.onerror = () => reject(reader.error)
-            reader.readAsDataURL(blob)
-          })
+        return { ...row, imageDataUrl: old?.r2_url === row.r2_url ? old.imageDataUrl : null }
+      })
+      // Keep list order and let a failed thumbnail fall back to its public URL.
+      const queue = items.filter(item => !item.imageDataUrl).values()
+      async function loadImages() {
+        for (const item of queue) {
+          signal.throwIfAborted()
+          try {
+            const response = await fetch(item.r2_url, { signal: AbortSignal.any([signal, AbortSignal.timeout(30000)]) })
+            if (!response.ok) throw new Error('Community image request failed')
+            const blob = await response.blob()
+            if (!['image/png', 'image/jpeg', 'image/webp'].includes(blob.type) || !blob.size || blob.size > 2 * 1024 * 1024) throw new Error('Invalid community image')
+            item.imageDataUrl = await new Promise((resolve, reject) => {
+              const reader = new FileReader()
+              reader.onload = () => resolve(reader.result)
+              reader.onerror = () => reject(reader.error)
+              reader.readAsDataURL(blob)
+            })
+          } catch { signal.throwIfAborted() }
         }
-        items.push({ ...row, imageDataUrl })
       }
+      await Promise.all(Array.from({ length: 4 }, loadImages))
       signal.throwIfAborted()
-      await writeCommunityCache(items)
+      try { await writeCommunityCache(items) }
+      catch { onWarning() }
       return items
     }
 
@@ -5368,6 +5434,7 @@ return RcoderSyntax.highlightR })()
       const [search, setSearch] = React.useState('')
       const [loading, setLoading] = React.useState(true)
       const [error, setError] = React.useState(false)
+      const [cacheFailed, setCacheFailed] = React.useState(false)
       const [revision, setRevision] = React.useState(0)
       const [syncedAt, setSyncedAt] = React.useState(null)
       const [preview, setPreview] = React.useState(null)
@@ -5380,7 +5447,10 @@ return RcoderSyntax.highlightR })()
           if (controller.signal.aborted) return
           if (cached) { setItems(cached.items); setSyncedAt(cached.syncedAt || null) }
           if (cached && revision === 0) return
-          const rows = await syncCommunityCache(cached, controller.signal)
+          setCacheFailed(false)
+          const rows = await syncCommunityCache(cached, controller.signal, () => {
+            if (!controller.signal.aborted) setCacheFailed(true)
+          })
           if (!controller.signal.aborted) {
             setItems(rows)
             setSyncedAt(Date.now())
@@ -5442,6 +5512,9 @@ return RcoderSyntax.highlightR })()
             onClearSelection: () => setSelected(new Set()), onSelectAll: () => setSelected(new Set(visible.map(item => item.id))),
             onDownloadSelected: downloadSelected, busy: downloading,
           }),
+          !loading && (cacheFailed || items.some(item => !item.imageDataUrl)) ? h('div', {
+            role: 'status', style: { padding: 10, color: COLORS.warn, fontSize: 12 },
+          }, t('cacheIncomplete')) : null,
           downloadError ? h('div', { role: 'alert', style: { padding: 10, color: COLORS.error, fontSize: 12 } }, downloadError) : null,
           loading ? h('div', { role: 'status', style: { padding: 20, color: COLORS.sub } }, t('loading')) : null,
           error ? h('div', { role: 'alert', style: { padding: 20, color: COLORS.error } }, t('libraryError')) : null,
@@ -5465,6 +5538,38 @@ return RcoderSyntax.highlightR })()
       )
     }
 
+    // Accept a final line without a newline, but never treat a truncated response as success.
+    async function* chatEvents(response, t) {
+      const reader = response.body?.getReader()
+      if (!reader) throw new Error(t('streamInterrupted'))
+      const decoder = new TextDecoder()
+      let buffer = ''
+      try {
+        while (true) {
+          const { done, value } = await reader.read()
+          buffer += decoder.decode(value, { stream: !done })
+          const lines = buffer.split('\n')
+          buffer = done ? '' : lines.pop()
+          for (const line of lines) {
+            if (!line.trim()) continue
+            let event
+            try { event = JSON.parse(line) } catch { throw new Error(t('streamInterrupted')) }
+            if (!event?.type || (event.type === 'done' && !event.message)) throw new Error(t('streamInterrupted'))
+            yield event
+            if (['done', 'error', 'stopped'].includes(event.type)) return
+          }
+          if (done) throw new Error(t('streamInterrupted'))
+        }
+      } finally {
+        void reader.cancel().catch(() => {})
+      }
+    }
+
+    function turnMessages(messages, user, answer, retry) {
+      if (!retry) return [...messages, user, answer]
+      return messages.map(item => item.id === user.id ? user : item.id === answer.id ? answer : item)
+    }
+
     function RcoderPage(props) {
       const t = props.t || ((key) => ZH[key] || key)
       const { state, setState, loading, error } = useRcoderState()
@@ -5477,6 +5582,12 @@ return RcoderSyntax.highlightR })()
       const [dataFiles, setDataFiles] = React.useState([])
       const [busy, setBusy] = React.useState(false)
       const [uploadNotice, setUploadNotice] = React.useState('')
+      const [storageWarning, setStorageWarning] = React.useState(false)
+      React.useEffect(() => {
+        const warn = () => setStorageWarning(true)
+        storageListeners.add(warn)
+        return () => storageListeners.delete(warn)
+      }, [])
       const [sampleLoading, setSampleLoading] = React.useState(false)
       const [galleryOpen, setGalleryOpen] = React.useState(() =>
         typeof window === 'undefined' ? true : window.innerWidth >= 980,
@@ -5519,6 +5630,7 @@ return RcoderSyntax.highlightR })()
       const assistantIdRef = React.useRef(null)
       const selectTokenRef = React.useRef(0)
       const discardedTurnsRef = React.useRef(new Set())
+      const runningMessages = React.useRef(new Set())
       const confirmRef = React.useRef(null)
 
       const askConfirm = React.useCallback(
@@ -5819,7 +5931,7 @@ return RcoderSyntax.highlightR })()
       }
 
       const send = async (retry = null) => {
-        if (busy || abortRef.current) return
+        if (busy || abortRef.current || conversationLoading) return
         if (!conversations.find((item) => item.id === conversationId)?.modelSelection) {
           setUploadNotice(t('selectModel'))
           return
@@ -5847,32 +5959,38 @@ return RcoderSyntax.highlightR })()
           dataFiles: requestFiles.map(file => ({ name: file.name, size: file.size, extension: file.extension, dataUrl: file.dataUrl })),
           time: Date.now(),
         }
-        const assistantId = newId()
+        const assistantId = retry?.answer.id || newId()
+        const assistantTime = retry?.answer.time || Math.max(Date.now(), (userMessage.time || 0) + 1)
         assistantIdRef.current = assistantId
         deltaRef.current = ''
         const previousMeta = conversations.find((conversation) => conversation.id === id)
-        const persistTurn = (turnMessages) => {
+        const persistTurn = (answer) => {
           if (discardedTurnsRef.current.has(assistantId)) return
-          void persistConversation(id, turnMessages, previousMeta)
-            .then((meta) => upsertConversation(meta))
-            .catch(() => {})
+          const meta = conversationMeta(id, turnMessages(messages, userMessage, answer, retry), previousMeta)
+          upsertConversation(meta)
+          void writeMessages(id, [userMessage, answer], meta)
         }
-        if (!retry) void dbPutMessage(id, userMessage)
-        const startedMeta = conversationMeta(id, [...baseMessages, userMessage], previousMeta)
-        void dbPutConversation(startedMeta).then(() => upsertConversation(startedMeta))
-        setMessages([
-          ...baseMessages,
-          userMessage,
-          { id: assistantId, role: 'assistant', text: '', pending: true, phase: 'thinking', time: Date.now() },
-        ])
+        if (!retry) {
+          const meta = conversationMeta(id, [...messages, userMessage], previousMeta)
+          upsertConversation(meta)
+          void writeMessages(id, [userMessage], meta)
+        }
+        const pending = { id: assistantId, role: 'assistant', text: '', pending: true, phase: 'thinking', time: assistantTime }
+        setMessages(previous => turnMessages(previous, userMessage, pending, retry))
         if (!retry) { setPrompt(''); setImages([]); setDataFiles([]) }
         setUploadNotice('')
         setBusy(true)
         const controller = new AbortController()
         abortRef.current = controller
         const streamedWarnings = []
+        const partial = { id: assistantId, role: 'assistant', time: assistantTime }
+        const finishInterrupted = (text, stopped) => {
+          flushDelta()
+          const answer = { ...partial, text, error: !stopped, stopped, pending: false, phase: '', runPending: false }
+          updateAssistant(assistantId, () => answer)
+          persistTurn(answer)
+        }
         try {
-          if (retry) await dbReplaceMessages(id, [...baseMessages, userMessage])
           const response = await fetch('/api/rcoder/chat', {
             method: 'POST',
             headers: { 'content-type': 'application/json', 'accept-language': requestLanguage() },
@@ -5886,7 +6004,7 @@ return RcoderSyntax.highlightR })()
                 data: file.dataUrl.slice(file.dataUrl.indexOf(',') + 1),
               })),
               history,
-              canvas: [...baseMessages].reverse().find(message => message.role === 'assistant' && message.run?.canvas)?.run.canvas,
+              canvas: [...baseMessages].reverse().map(message => message.canvas || message.run?.canvas).find(Boolean),
               conversationId: id,
               modelSelection: conversations.find((item) => item.id === id)?.modelSelection || null,
             }),
@@ -5895,138 +6013,77 @@ return RcoderSyntax.highlightR })()
             const payload = await response.json().catch(() => ({}))
             throw new Error(payload?.error?.message || `HTTP ${response.status}`)
           }
-          const reader = response.body.getReader()
-          const decoder = new TextDecoder()
-          let buffer = ''
-          let done = false
-          while (!done) {
-            const chunk = await reader.read()
-            if (chunk.done) break
-            buffer += decoder.decode(chunk.value, { stream: true })
-            let newline = buffer.indexOf('\n')
-            while (newline >= 0) {
-              const line = buffer.slice(0, newline).trim()
-              buffer = buffer.slice(newline + 1)
-              if (line) {
-                let event
-                try {
-                  event = JSON.parse(line)
-                } catch {
-                  event = null
-                }
-                if (event) {
-                  if (event.type === 'conversation' && event.id) {
-                    setConversationId(event.id)
-                    try {
-                      localStorage.setItem('rcoder.conversationId', event.id)
-                    } catch {}
-                  } else if (event.type === 'model') {
-                    updateAssistant(assistantId, () => ({ modelSelection: { provider: event.provider, model: event.model, displayName: event.displayName, vision: event.vision, reasoningEffort: event.reasoningEffort } }))
-                  } else if (event.type === 'data') {
-                    userMessage.dataFiles = event.files || []
-                    setMessages((previous) =>
-                      previous.map((message) => (message.id === userMessage.id ? { ...message, dataFiles: event.files || [] } : message)),
-                    )
-                  } else if (event.type === 'delta') {
-                    appendDelta(event.text || '')
-                  } else if (event.type === 'progress') {
-                    updateAssistant(assistantId, () => ({ outputChars: event.chars || 0 }))
-                  } else if (event.type === 'reset') {
-                    deltaRef.current = ''
-                    updateAssistant(assistantId, () => ({
-                      text: '',
-                      code: '',
-                      run: undefined,
-                      runPending: false,
-                      phase: 'thinking',
-                      pending: true,
-                    }))
-                  } else if (event.type === 'status') {
-                    updateAssistant(assistantId, () => ({ phase: event.phase, pending: true, outputChars: 0, ...(Number.isFinite(event.round) ? { refinementRound: event.round } : {}), installPackages: event.packages || [] }))
-                  } else if (event.type === 'warning') {
-                    streamedWarnings.push(event.message)
-                    updateAssistant(assistantId, (message) => ({ warnings: [...(message.warnings || []), event.message] }))
-                  } else if (event.type === 'code') {
-                    updateAssistant(assistantId, () => ({ code: event.code }))
-                  } else if (event.type === 'run') {
-                    // Do not clobber reviewing/refining status; status events own the phase.
-                    updateAssistant(assistantId, () => ({ run: event.run, runPending: false }))
-                  } else if (event.type === 'done') {
-                    flushDelta()
-                    if (event.dataFiles?.length) {
-                      userMessage.dataFiles = event.dataFiles
-                      setMessages((previous) =>
-                        previous.map((message) => (message.id === userMessage.id ? { ...message, dataFiles: event.dataFiles } : message)),
-                      )
-                    }
-                    const message = event.message || {}
-                    const finalMessage = {
-                      ...message,
-                      // Build before scheduling React state updates, so persistence never gets undefined.
-                      warnings: streamedWarnings.length ? [...new Set(streamedWarnings)] : undefined,
-                      id: assistantId,
-                      role: 'assistant',
-                      time: message.time || Date.now(),
-                      pending: false,
-                      phase: '',
-                      runPending: false,
-                    }
-                    updateAssistant(assistantId, () => finalMessage)
-                    persistTurn([...baseMessages, userMessage, finalMessage])
-                    if (event.r) setState((previous) => (previous ? { ...previous, r: event.r } : previous))
-                  } else if (event.type === 'error') {
-                    const failed = {
-                      id: assistantId,
-                      role: 'assistant',
-                      text: event.message || t('failedRequest'),
-                      error: true,
-                      time: Date.now(),
-                    }
-                    updateAssistant(assistantId, () => ({ ...failed, pending: false, phase: '' }))
-                    persistTurn([...baseMessages, userMessage, failed])
-                  } else if (event.type === 'stopped') {
-                    flushDelta()
-                    const stopped = { id: assistantId, role: 'assistant', text: t('stopped'), stopped: true, time: Date.now() }
-                    updateAssistant(assistantId, () => ({ ...stopped, pending: false, phase: '', runPending: false }))
-                    persistTurn([...baseMessages, userMessage, stopped])
-                  }
-                }
+          for await (const event of chatEvents(response, t)) {
+            if (controller.signal.aborted) throw new Error(t('stopped'))
+            if (event.type === 'model') {
+              partial.modelSelection = { provider: event.provider, model: event.model, displayName: event.displayName, vision: event.vision, reasoningEffort: event.reasoningEffort }
+              updateAssistant(assistantId, () => ({ modelSelection: partial.modelSelection }))
+            } else if (event.type === 'data') {
+              userMessage.dataFiles = event.files || []
+              setMessages((previous) =>
+                previous.map((message) => (message.id === userMessage.id ? { ...message, dataFiles: event.files || [] } : message)),
+              )
+            } else if (event.type === 'delta') {
+              appendDelta(event.text || '')
+            } else if (event.type === 'progress') {
+              updateAssistant(assistantId, () => ({ outputChars: event.chars || 0 }))
+            } else if (event.type === 'reset') {
+              delete partial.code
+              delete partial.run
+              deltaRef.current = ''
+              updateAssistant(assistantId, () => ({
+                text: '',
+                code: '',
+                run: undefined,
+                runPending: false,
+                phase: 'thinking',
+                pending: true,
+              }))
+            } else if (event.type === 'status') {
+              updateAssistant(assistantId, () => ({ phase: event.phase, pending: true, outputChars: 0, ...(Number.isFinite(event.round) ? { refinementRound: event.round } : {}), installPackages: event.packages || [] }))
+            } else if (event.type === 'warning') {
+              streamedWarnings.push(event.message)
+              updateAssistant(assistantId, (message) => ({ warnings: [...(message.warnings || []), event.message] }))
+            } else if (event.type === 'code') {
+              if (partial.code !== event.code) partial.run = undefined
+              partial.code = event.code
+              updateAssistant(assistantId, () => ({ code: event.code, run: partial.run }))
+            } else if (event.type === 'run') {
+              partial.run = event.run
+              updateAssistant(assistantId, () => ({ run: event.run, runPending: false }))
+            } else if (event.type === 'done') {
+              flushDelta()
+              if (event.dataFiles?.length) {
+                userMessage.dataFiles = event.dataFiles
+                setMessages((previous) =>
+                  previous.map((message) => (message.id === userMessage.id ? { ...message, dataFiles: event.dataFiles } : message)),
+                )
               }
-              newline = buffer.indexOf('\n')
+              const message = event.message
+              const finalMessage = {
+                ...message,
+                // Build before scheduling React state updates, so persistence never gets undefined.
+                warnings: streamedWarnings.length ? [...new Set(streamedWarnings)] : undefined,
+                id: assistantId,
+                role: 'assistant',
+                time: assistantTime,
+                pending: false,
+                phase: '',
+                runPending: false,
+              }
+              updateAssistant(assistantId, () => finalMessage)
+              persistTurn(finalMessage)
+              if (event.r) setState((previous) => (previous ? { ...previous, r: event.r } : previous))
+            } else if (event.type === 'error') {
+              finishInterrupted(event.message || t('failedRequest'), false)
+            } else if (event.type === 'stopped') {
+              finishInterrupted(t('stopped'), true)
             }
           }
-          flushDelta()
-          updateAssistant(assistantId, (message) => {
-            if (!message.pending) return {}
-            return { pending: false, phase: '', runPending: false }
-          })
         } catch (cause) {
-          if (controller.signal.aborted) {
-            flushDelta()
-            const stopped = { id: assistantId, role: 'assistant', text: t('stopped'), stopped: true, time: Date.now() }
-            updateAssistant(assistantId, () => ({
-              ...stopped,
-              pending: false,
-              phase: '',
-              runPending: false,
-            }))
-            persistTurn([...baseMessages, userMessage, stopped])
-          } else {
-            const failed = {
-              id: assistantId,
-              role: 'assistant',
-              text: `${t('error')}：${String(cause?.message ?? cause)}`,
-              error: true,
-              time: Date.now(),
-            }
-            updateAssistant(assistantId, () => ({
-              ...failed,
-              pending: false,
-              phase: '',
-              runPending: false,
-            }))
-            persistTurn([...baseMessages, userMessage, failed])
-          }
+          const stopped = controller.signal.aborted
+          const failure = cause instanceof TypeError ? t('streamInterrupted') : String(cause?.message || t('streamInterrupted'))
+          finishInterrupted(stopped ? t('stopped') : failure, stopped)
         } finally {
           if (abortRef.current === controller) abortRef.current = null
           if (mounted.current) {
@@ -6036,35 +6093,32 @@ return RcoderSyntax.highlightR })()
       }
 
       const runMessageCode = async (message) => {
-        if (!message.code) return
+        if (!message.code || message.pending || runningMessages.current.has(message.id)) return
+        runningMessages.current.add(message.id)
         updateAssistant(message.id, () => ({ runPending: true }))
-        const persistRun = (run) => {
-          if (!conversationId) return
-          const nextMessages = messages.map((item) => (item.id === message.id ? { ...item, run, runPending: false } : item))
-          const previousMeta = conversations.find((conversation) => conversation.id === conversationId)
-          void persistConversation(conversationId, nextMessages, previousMeta)
-            .then((meta) => upsertConversation(meta))
-            .catch(() => {})
-        }
+        let run
         try {
-          const result = await api('/api/rcoder/run', { method: 'POST', body: JSON.stringify({ code: message.code, canvas: message.run?.canvas }) })
-          updateAssistant(message.id, () => ({ run: result.run, runPending: false }))
-          persistRun(result.run)
+          const result = await api('/api/rcoder/run', {
+            method: 'POST', body: JSON.stringify({ code: message.code, canvas: message.canvas || message.run?.canvas }),
+          })
+          run = result.run
         } catch (cause) {
-          const run = { ok: false, code: 'REQUEST', error: String(cause?.message ?? cause), stdout: '', stderr: '', plots: [] }
-          updateAssistant(message.id, () => ({ run, runPending: false }))
-          persistRun(run)
+          run = { ok: false, code: 'REQUEST', error: String(cause?.message ?? cause), stdout: '', stderr: '', plots: [] }
+        } finally {
+          runningMessages.current.delete(message.id)
         }
+        updateAssistant(message.id, current => current.code === message.code ? { run, runPending: false } : {})
+        await dbUpdateRun(conversationId, message, run)
       }
 
       const retryMessage = (message) => {
         if (busy || abortRef.current) return
         const index = messages.findIndex(item => item.id === message.id)
-        if (index < 0) return
+        if (index < 0 || runningMessages.current.has(message.id)) return
         let userIndex = index - 1
         while (userIndex >= 0 && messages[userIndex].role !== 'user') userIndex -= 1
         if (userIndex < 0) return
-        void send({ userMessage: messages[userIndex], historyMessages: messages.slice(0, userIndex) })
+        void send({ answer: message, userMessage: messages[userIndex], historyMessages: messages.slice(0, userIndex) })
       }
 
       const artifacts = React.useMemo(() => {
@@ -6223,18 +6277,18 @@ return RcoderSyntax.highlightR })()
           }
         })
         const next = messages.filter((_, index) => !remove.has(index))
-        // Finish removing persisted messages before showing the deletion as complete.
-        if (conversationId) await dbReplaceMessages(conversationId, next)
-        setMessages(next)
+        const removedIds = new Set([...remove].map(index => messages[index].id))
+        setMessages(previous => previous.filter(item => !removedIds.has(item.id)))
         setSelected(new Set())
         if (preview && ids.has(preview.id)) setPreview(null)
         if (!conversationId) return
         const previousMeta = conversations.find((conversation) => conversation.id === conversationId)
-        const meta = await persistConversation(
+        const meta = conversationMeta(
           conversationId,
           next,
           next.length ? previousMeta : { ...(previousMeta || {}), title: '' },
         )
+        await writeMessages(conversationId, [], meta, { remove: removedIds })
         upsertConversation(meta)
         try {
           await api('/api/rcoder/conversation/forget', {
@@ -6453,7 +6507,7 @@ return RcoderSyntax.highlightR })()
                         t,
                         onRun: runMessageCode,
                         onRetry: retryMessage,
-                        running: busy && message.id === assistantIdRef.current,
+                        running: message.runPending || (busy && message.id === assistantIdRef.current),
                         onOpenImage: openImageViewer,
                       }),
                 )
@@ -6467,6 +6521,9 @@ return RcoderSyntax.highlightR })()
           h(
             'div',
             { style: { maxWidth: 880, margin: '0 auto' } },
+            !hasMessages && state?.settings?.autoRun ? h('div', { style: { fontSize: 11.5, color: COLORS.sub, marginBottom: 6 } }, t('runNotice')) : null,
+            storageWarning ? h('div', { role: 'alert', style: { fontSize: 12, color: COLORS.warn, marginBottom: 6 } }, t('storageWarning')) : null,
+            dataFiles.length ? h('div', { style: { fontSize: 12, color: COLORS.sub, marginBottom: 6 } }, t('dataNotice')) : null,
             uploadNotice
               ? h(
                   'div',
@@ -6801,7 +6858,11 @@ return RcoderSyntax.highlightR })()
         dataUrlParts,
         dbListConversations,
         dbPutConversation,
-        dbPutMessage,
+        dbUpdateRun,
+        chatEvents,
+        turnMessages,
+        dbDeleteConversation,
+        writeMessages,
         dbGetMessages,
         persistConversation,
         imageMenuProps,
@@ -6815,6 +6876,7 @@ return RcoderSyntax.highlightR })()
         ArtifactCard,
         downloadArtifactSet,
         submitChartToLibrary,
+        hasLocalPath,
         normalizeNickname,
         nicknameLength,
         readNickname,
