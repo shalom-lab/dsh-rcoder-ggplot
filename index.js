@@ -21,6 +21,7 @@ const MAX_IMAGES = 4
 const MAX_HISTORY_CHARS = 12000
 const MAX_OUTPUT_CHARS = 24000
 const DEFAULT_TIMEOUT_SECONDS = 90
+const MAX_R_REPAIR_ATTEMPTS = 5
 
 export const inject = ['webServer', 'connection', 'llm', 'attachments', 'agentDefaultModel']
 
@@ -2231,7 +2232,7 @@ async function handleChat(req, res, services) {
     let repairAttempts = 0
     const repairPlot = async (plotCode, plotRun, { differences = [] } = {}) => {
       const attemptedScripts = new Set([plotCode.trim()])
-      while (!plotRun.ok && plotRun.code === 'R_ERROR' && repairAttempts < 2) {
+      while (!plotRun.ok && plotRun.code === 'R_ERROR' && repairAttempts < MAX_R_REPAIR_ATTEMPTS) {
         if (controller.signal.aborted) throw new Error('已停止生成')
         repairAttempts += 1
         stream.send({ type: 'status', phase: 'repairing' })
@@ -2244,7 +2245,7 @@ async function handleChat(req, res, services) {
               type: 'text',
               text: [...promptParts,
                 differences.length ? `视觉微调目标：${differences.join('; ')}` : '',
-                `修复尝试 ${repairAttempts}/2。请改正本次 R 报错并返回完整脚本。\n\n失败的 R 代码：\n\`\`\`r\n${plotCode}\n\`\`\`\n\nstderr：\n${truncate(plotRun.stderr || plotRun.error, 6000)}\n\nstdout：\n${truncate(plotRun.stdout, 2000)}`,
+                `修复尝试 ${repairAttempts}/${MAX_R_REPAIR_ATTEMPTS}。请改正本次 R 报错并返回完整脚本。\n\n失败的 R 代码：\n\`\`\`r\n${plotCode}\n\`\`\`\n\nstderr：\n${truncate(plotRun.stderr || plotRun.error, 6000)}\n\nstdout：\n${truncate(plotRun.stdout, 2000)}`,
               ].filter(Boolean).join('\n\n'),
             }] }],
             maxTokens: 32768,
