@@ -58,3 +58,30 @@ jobs:
           NODE
       - name: Publish with npm Trusted Publishing
         run: npm publish --access public --ignore-scripts
+
+  release:
+    name: Create GitHub Release
+    needs: publish
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Publish release notes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          if gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --json url --jq .url 2>/dev/null; then
+            exit 0
+          fi
+
+          notes=$(git log -1 --format=%b)
+          if [[ -n "$notes" ]]; then
+            printf '%s\n' "$notes" | gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag --title "Rcoder $GITHUB_REF_NAME" --notes-file -
+          else
+            gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag --title "Rcoder $GITHUB_REF_NAME" --generate-notes
+          fi
