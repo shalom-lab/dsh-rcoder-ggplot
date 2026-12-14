@@ -22,7 +22,7 @@ const MAX_HISTORY_CHARS = 12000
 const MAX_OUTPUT_CHARS = 24000
 const DEFAULT_TIMEOUT_SECONDS = 90
 
-export const inject = ['webServer', 'llm', 'attachments', 'agentDefaultModel']
+export const inject = ['webServer', 'connection', 'llm', 'attachments', 'agentDefaultModel']
 
 const R_WRAPPER = String.raw`
 args <- commandArgs(trailingOnly = TRUE)
@@ -1224,7 +1224,9 @@ const SYSTEM_EN = {
   "所选模型不支持图片，请选择支持视觉的模型。": "Select a vision model to process images.",
   "请求体过大。": "The request body is too large.",
   "请求体不是合法 JSON。": "The request body is not valid JSON.",
-  "跨站请求被拒绝。": "Cross-origin request rejected.",
+  "DSH 会话未通过验证，请重新连接后重试。": "DSH could not verify this session. Reconnect and try again.",
+  "DSH 拒绝了该请求。": "DSH refused this request.",
+  "DSH 请求验证暂不可用。": "DSH request authentication is unavailable.",
   "示例图不存在。": "The sample image was not found.",
   "这个路径下没有找到 Rscript。": "Rscript was not found at this path.",
   "Rscript 无法运行。": "Rscript could not be started.",
@@ -1271,7 +1273,9 @@ const SYSTEM_EXTRA = {
     "Select a vision model to process images.": "画像対応モデルを選択してください。",
     "The request body is too large.": "リクエストが大きすぎます。",
     "The request body is not valid JSON.": "リクエストが有効な JSON ではありません。",
-    "Cross-origin request rejected.": "クロスオリジン要求を拒否しました。",
+    "DSH could not verify this session. Reconnect and try again.": "DSH がセッションを確認できませんでした。再接続してお試しください。",
+    "DSH refused this request.": "DSH がリクエストを拒否しました。",
+    "DSH request authentication is unavailable.": "DSH のリクエスト認証を利用できません。",
     "The sample image was not found.": "サンプル画像が見つかりません。",
     "Rscript was not found at this path.": "このパスに Rscript がありません。",
     "Rscript could not be started.": "Rscript を起動できません。",
@@ -1344,7 +1348,9 @@ const SYSTEM_EXTRA = {
     "Select a vision model to process images.": "Elige un modelo con visión para procesar imágenes.",
     "The request body is too large.": "El cuerpo de la solicitud es demasiado grande.",
     "The request body is not valid JSON.": "El cuerpo de la solicitud no es JSON válido.",
-    "Cross-origin request rejected.": "Solicitud entre orígenes rechazada.",
+    "DSH could not verify this session. Reconnect and try again.": "DSH no pudo verificar esta sesión. Vuelve a conectar e inténtalo de nuevo.",
+    "DSH refused this request.": "DSH rechazó esta solicitud.",
+    "DSH request authentication is unavailable.": "La autenticación de solicitudes de DSH no está disponible.",
     "The sample image was not found.": "No se encontró la imagen de ejemplo.",
     "Rscript was not found at this path.": "No se encontró Rscript en esta ruta.",
     "Rscript could not be started.": "No se pudo iniciar Rscript.",
@@ -1417,7 +1423,9 @@ const SYSTEM_EXTRA = {
     "Select a vision model to process images.": "Choisissez un modèle avec vision pour traiter les images.",
     "The request body is too large.": "Le corps de la requête est trop volumineux.",
     "The request body is not valid JSON.": "Le corps de la requête n’est pas un JSON valide.",
-    "Cross-origin request rejected.": "Requête interorigine refusée.",
+    "DSH could not verify this session. Reconnect and try again.": "DSH n’a pas pu vérifier cette session. Reconnectez-vous et réessayez.",
+    "DSH refused this request.": "DSH a refusé cette requête.",
+    "DSH request authentication is unavailable.": "L’authentification des requêtes DSH est indisponible.",
     "The sample image was not found.": "Image d’exemple introuvable.",
     "Rscript was not found at this path.": "Rscript introuvable à cet emplacement.",
     "Rscript could not be started.": "Impossible de démarrer Rscript.",
@@ -1490,7 +1498,9 @@ const SYSTEM_EXTRA = {
     "Select a vision model to process images.": "Bildfähiges Modell für Bilder auswählen.",
     "The request body is too large.": "Der Anfrageinhalt ist zu groß.",
     "The request body is not valid JSON.": "Der Anfrageinhalt ist kein gültiges JSON.",
-    "Cross-origin request rejected.": "Ursprungsübergreifende Anfrage abgelehnt.",
+    "DSH could not verify this session. Reconnect and try again.": "DSH konnte diese Sitzung nicht bestätigen. Stelle die Verbindung wieder her und versuche es erneut.",
+    "DSH refused this request.": "DSH hat diese Anfrage abgelehnt.",
+    "DSH request authentication is unavailable.": "Die Anfrageauthentifizierung von DSH ist nicht verfügbar.",
     "The sample image was not found.": "Beispielbild nicht gefunden.",
     "Rscript was not found at this path.": "Rscript unter diesem Pfad nicht gefunden.",
     "Rscript could not be started.": "Rscript konnte nicht gestartet werden.",
@@ -1563,7 +1573,9 @@ const SYSTEM_EXTRA = {
     "Select a vision model to process images.": "Для изображений выберите модель со зрением.",
     "The request body is too large.": "Тело запроса слишком велико.",
     "The request body is not valid JSON.": "Тело запроса не является корректным JSON.",
-    "Cross-origin request rejected.": "Межсайтовый запрос отклонён.",
+    "DSH could not verify this session. Reconnect and try again.": "DSH не удалось проверить сеанс. Подключитесь заново и повторите попытку.",
+    "DSH refused this request.": "DSH отклонил запрос.",
+    "DSH request authentication is unavailable.": "Проверка подлинности запросов DSH недоступна.",
     "The sample image was not found.": "Изображение примера не найдено.",
     "Rscript was not found at this path.": "Rscript не найден по этому пути.",
     "Rscript could not be started.": "Не удалось запустить Rscript.",
@@ -1636,7 +1648,9 @@ const SYSTEM_EXTRA = {
     "Select a vision model to process images.": "Selecione um modelo com visão para processar imagens.",
     "The request body is too large.": "O corpo da solicitação é muito grande.",
     "The request body is not valid JSON.": "O corpo da solicitação não é um JSON válido.",
-    "Cross-origin request rejected.": "Solicitação entre origens rejeitada.",
+    "DSH could not verify this session. Reconnect and try again.": "O DSH não conseguiu verificar esta sessão. Reconecte-se e tente novamente.",
+    "DSH refused this request.": "O DSH recusou esta solicitação.",
+    "DSH request authentication is unavailable.": "A autenticação de solicitações do DSH está indisponível.",
     "The sample image was not found.": "Imagem de exemplo não encontrada.",
     "Rscript was not found at this path.": "Rscript não encontrado neste caminho.",
     "Rscript could not be started.": "Não foi possível iniciar Rscript.",
@@ -1760,23 +1774,39 @@ function openStream(res) {
   }
 }
 
-function originAllowed(ctx, req) {
-  const origin = req.headers.origin
-  if (!origin) return true
-  try {
-    const expected = new URL(ctx.webServer.getOrigin())
-    return new URL(origin).origin === expected.origin
-  } catch {
-    return false
+const REQUEST_REJECTIONS = {
+  401: { code: 'UNAUTHORIZED', message: 'DSH 会话未通过验证，请重新连接后重试。' },
+  403: { code: 'FORBIDDEN', message: 'DSH 拒绝了该请求。' },
+  503: { code: 'AUTH_UNAVAILABLE', message: 'DSH 请求验证暂不可用。' },
+}
+
+function requestRejection(ctx, req, peer) {
+  // The modern webserver supplies a verified peer to authenticated routes.
+  if (peer) {
+    if (peer.signal?.aborted) return 401
+    return peer.principal?.kind === 'owner' ? undefined : 403
   }
+
+  // Older carriers dispatch the route directly, so share DSH's browser gate.
+  try {
+    const connection = ctx.connection
+    if (typeof connection?.requestRejection === 'function') {
+      const rejection = connection.requestRejection(req)
+      if (rejection === undefined || rejection === 401 || rejection === 403) return rejection
+    }
+  } catch {
+    // Treat a failed check as unavailable before processing any request.
+  }
+  return 503
 }
 
 function createHandler(ctx, services) {
   const { settingsStore, detector, installer, runner, conversations, activeChats } = services
-  return async function handle(req, res) {
+  return async function handle(req, res, peer) {
     res.rcoderLanguage = systemLanguage(req)
-    if (!originAllowed(ctx, req)) {
-      sendJson(res, 403, { error: { code: 'FORBIDDEN', message: '跨站请求被拒绝。' } })
+    const rejection = requestRejection(ctx, req, peer)
+    if (rejection !== undefined) {
+      sendJson(res, rejection, { error: REQUEST_REJECTIONS[rejection] })
       return
     }
     const url = new URL(req.url ?? '/', 'http://rcoder.local')
@@ -2402,6 +2432,7 @@ export function apply(ctx) {
       ctx.webServer.register({
         kind: 'prefix',
         path: ROUTE,
+        auth: 'required',
         handler: createHandler(ctx, services),
       }),
     'rcoder: HTTP bridge',
