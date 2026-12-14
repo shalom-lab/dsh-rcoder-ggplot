@@ -58,9 +58,6 @@ dsh-rcoder-ggplot
 
 <img src="image/chat-workspace.png" alt="Rcoder 对话工作台" width="960" />
 
-<details>
-<summary>查看作品详情和共创图库</summary>
-
 **作品详情**：切换图片与 R 代码，复制、分享或下载。
 
 <img src="image/artifact-preview.png" alt="Rcoder 作品详情" width="960" />
@@ -68,8 +65,6 @@ dsh-rcoder-ggplot
 **共创图库**：按分类、标签和关键词查找图表。
 
 <img src="image/community-gallery.png" alt="Rcoder 共创图库" width="960" />
-
-</details>
 
 ## 📄 许可
 
