@@ -2004,7 +2004,8 @@ return RcoderSyntax.highlightR })()
     }
 
     function ShareIcon({ size }) {
-      return h(Icon, { size }, h('path', { d: 'M21 10l-7-7v4C6 7 3 11 3 20c3-6 6-7 11-7v4l7-7Z', strokeLinejoin: 'round' }))
+      const color = 'color-mix(in srgb, #287aff 70%, var(--dsw-alias-label-primary, #1d4ed8))'
+      return h(Icon, { size, style: { color } }, h('path', { d: 'M21 10l-7-7v4C6 7 3 11 3 20c3-6 6-7 11-7v4l7-7Z', strokeWidth: 2.1 }))
     }
 
     function CodeIcon({ size }) {
@@ -4899,7 +4900,10 @@ return RcoderSyntax.highlightR })()
                   tabButton('code', t('code')),
                 )
               : null,
-            allowUpload && hasPlots && artifact.code ? h(Button, { onClick: () => setUploadOpen(true), title: t('submitChart'), style: { width: 28, height: 28, padding: 0 } }, h(ShareIcon, { size: 15 })) : null,
+            allowUpload && hasPlots && artifact.code ? h(Button, {
+              onClick: () => setUploadOpen(true), title: t('submitChart'),
+              style: { width: 28, height: 28, padding: 0 },
+            }, h(ShareIcon, { size: 17 })) : null,
             hasPlots
               ? h(
                   Button,
