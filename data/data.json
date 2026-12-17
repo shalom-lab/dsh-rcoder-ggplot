@@ -1,0 +1,185 @@
+{
+  "schema": 1,
+  "items": [
+    {
+      "id": 14,
+      "title": "因子相关热图",
+      "category": "热图",
+      "tags": [
+        "细胞类型",
+        "NMF因子",
+        "聚类"
+      ],
+      "submitter": "Rcoder",
+      "model": "gpt-6-luna",
+      "r2_url": "https://pub-ee889254e5d74207af61d6d7db0086ea.r2.dev/charts/2ffb5a3a-7abb-40a0-9082-db0331f0c5e8.png",
+      "create_at": "2026-12-14 03:57:11"
+    },
+    {
+      "id": 13,
+      "title": "信号网络",
+      "category": "网络图",
+      "tags": [
+        "通路网络",
+        "双面板",
+        "节点大小"
+      ],
+      "submitter": "Rcoder",
+      "model": "gpt-6-luna",
+      "r2_url": "https://pub-ee889254e5d74207af61d6d7db0086ea.r2.dev/charts/7424c7fa-7413-46db-b613-41f4a1323bb4.png",
+      "create_at": "2026-12-14 03:29:10"
+    },
+    {
+      "id": 12,
+      "title": "基因本体富集环图",
+      "category": "基因组学",
+      "tags": [
+        "环形图",
+        "基因本体",
+        "富集分析"
+      ],
+      "submitter": "Rcoder",
+      "model": "gpt-6.2-sol",
+      "r2_url": "https://pub-ee889254e5d74207af61d6d7db0086ea.r2.dev/charts/f796fc43-05d8-470d-a4b6-360e8e02e11c.png",
+      "create_at": "2026-12-11 10:21:24"
+    },
+    {
+      "id": 11,
+      "title": "分期标志物密度",
+      "category": "临床分布",
+      "tags": [
+        "山脊图",
+        "血浆生物标志物",
+        "峰高归一化"
+      ],
+      "submitter": "Rcoder",
+      "model": "gpt-6.2-sol",
+      "r2_url": "https://pub-ee889254e5d74207af61d6d7db0086ea.r2.dev/charts/3c409c8d-18c7-49fb-9c10-5bf54a8bd52d.png",
+      "create_at": "2026-12-11 09:46:38"
+    },
+    {
+      "id": 10,
+      "title": "呼吸系统住院玫瑰图",
+      "category": "流行病学",
+      "tags": [
+        "玫瑰图",
+        "呼吸系统住院",
+        "季节性"
+      ],
+      "submitter": "Rcoder",
+      "model": "gpt-6.2-sol",
+      "r2_url": "https://pub-ee889254e5d74207af61d6d7db0086ea.r2.dev/charts/c2280641-9684-4d2c-b91b-0b746c94cd2c.png",
+      "create_at": "2026-12-11 09:45:10"
+    },
+    {
+      "id": 9,
+      "title": "流感样病例热图",
+      "category": "热图",
+      "tags": [
+        "流感样病例",
+        "月度发病率",
+        "季节性"
+      ],
+      "submitter": "Rcoder",
+      "model": "gpt-6.2-sol",
+      "r2_url": "https://pub-ee889254e5d74207af61d6d7db0086ea.r2.dev/charts/ce3861f9-4f53-443d-b251-292f27d914a1.png",
+      "create_at": "2026-12-11 09:44:01"
+    },
+    {
+      "id": 8,
+      "title": "罹患率敏感性",
+      "category": "模型评估",
+      "tags": [
+        "龙卷风图",
+        "罹患率",
+        "单因素敏感性"
+      ],
+      "submitter": "Rcoder",
+      "model": "gpt-6.2-sol",
+      "r2_url": "https://pub-ee889254e5d74207af61d6d7db0086ea.r2.dev/charts/8d67e2b9-c1ee-4be9-a648-92a94f27cc47.png",
+      "create_at": "2026-12-11 09:41:40"
+    },
+    {
+      "id": 7,
+      "title": "人物头像",
+      "category": "像素肖像",
+      "tags": [
+        "像素画",
+        "条宽编码"
+      ],
+      "submitter": "Rcoder",
+      "model": "gpt-6.2-astra",
+      "r2_url": "https://pub-ee889254e5d74207af61d6d7db0086ea.r2.dev/charts/99d5caf2-6446-45b4-a5ca-a37da8362321.png",
+      "create_at": "2026-12-11 09:39:55"
+    },
+    {
+      "id": 6,
+      "title": "集合交集图",
+      "category": "多元分析",
+      "tags": [
+        "UpSet图",
+        "物种集合",
+        "交集大小"
+      ],
+      "submitter": "Rcoder",
+      "model": "gpt-6.1-sol",
+      "r2_url": "https://pub-ee889254e5d74207af61d6d7db0086ea.r2.dev/charts/f2ec18de-e781-4f3e-81e7-08d797563532.png",
+      "create_at": "2026-12-10 11:52:47"
+    },
+    {
+      "id": 5,
+      "title": "九宫格污染地图",
+      "category": "空间可视化",
+      "tags": [
+        "栅格地图",
+        "污染物分布"
+      ],
+      "submitter": "Rcoder",
+      "model": "",
+      "r2_url": "https://pub-ee889254e5d74207af61d6d7db0086ea.r2.dev/charts/524a95c2-e426-4beb-a441-6038e0793a37.png",
+      "create_at": "2026-12-03 12:55:50"
+    },
+    {
+      "id": 4,
+      "title": "变量排名条形图",
+      "category": "排名图",
+      "tags": [
+        "横向条形图",
+        "误差线",
+        "渐变填充"
+      ],
+      "submitter": "Rcoder",
+      "model": "",
+      "r2_url": "https://pub-ee889254e5d74207af61d6d7db0086ea.r2.dev/charts/bc52d8ce-bcbc-41c3-b0d0-d82b8f2eff8d.png",
+      "create_at": "2026-12-03 12:15:25"
+    },
+    {
+      "id": 3,
+      "title": "损失曲线混淆矩阵",
+      "category": "模型评估",
+      "tags": [
+        "混淆矩阵",
+        "直方图"
+      ],
+      "submitter": "Rcoder",
+      "model": "",
+      "r2_url": "https://pub-ee889254e5d74207af61d6d7db0086ea.r2.dev/charts/7b2e311f-c3ad-4380-8c02-79ca7f15fef3.png",
+      "create_at": "2026-11-20 12:13:38"
+    },
+    {
+      "id": 2,
+      "title": "转录因子出度气泡图",
+      "category": "基因组学",
+      "tags": [
+        "气泡图",
+        "转录因子",
+        "出度",
+        "圆面积"
+      ],
+      "submitter": "Rcoder",
+      "model": "",
+      "r2_url": "https://pub-ee889254e5d74207af61d6d7db0086ea.r2.dev/charts/e22e22e2-e63b-4552-be86-d59ddac62b97.png",
+      "create_at": "2026-11-16 09:34:39"
+    }
+  ]
+}
