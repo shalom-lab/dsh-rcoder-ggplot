@@ -6,13 +6,13 @@
 
 **Rcoder Charts · Turn a reference chart into editable R code in DeepSeek Harness.**
 
-[简体中文](../README.md) · **English**
+[简体中文](../README.md) · **English** · [日本語](../ja/README.md) · [Español](../es/README.md) · [Français](../fr/README.md) · [Deutsch](../de/README.md) · [Русский](../ru/README.md) · [Português](../pt/README.md)
 
 [![npm](https://img.shields.io/npm/v/dsh-rcoder-ggplot?color=1d4ed8)](https://www.npmjs.com/package/dsh-rcoder-ggplot)
 [![DeepSeek Harness](https://img.shields.io/badge/DeepSeek_Harness-Plugin-17233d)](https://github.com/deepseek-ai/deepseek-harness)
 [![MIT](https://img.shields.io/badge/License-MIT-16845b)](../LICENSE)
 
-[Community gallery](https://shalom-lab.github.io/dsh-rcoder-ggplot/?lang=en) · [Installation](https://shalom-lab.github.io/dsh-rcoder-ggplot/?lang=en#guide) · [39s demo in Mandarin](https://cdn.jsdelivr.net/gh/shalom-lab/dsh-rcoder-ggplot@main/promo/output/rcoder-wide-voice.mp4) · [Releases](https://github.com/shalom-lab/dsh-rcoder-ggplot/releases)
+[Community gallery](https://shalom-lab.github.io/dsh-rcoder-ggplot/?lang=en) · [Installation](https://shalom-lab.github.io/dsh-rcoder-ggplot/?lang=en#guide) · [29s demo in English](https://cdn.jsdelivr.net/gh/shalom-lab/dsh-rcoder-ggplot@main/promo/output/en/rcoder-wide-voice.mp4) · [Releases](https://github.com/shalom-lab/dsh-rcoder-ggplot/releases)
 
 </div>
 
@@ -53,9 +53,9 @@ You can also plot your own data from CSV or Excel files. The interface follows y
 
 ## 🎬 Watch the workflow
 
-[<img src="../promo/output/cover-wide.png" width="760" alt="Play the Mandarin demo of chart recreation, color changes and installation">](https://cdn.jsdelivr.net/gh/shalom-lab/dsh-rcoder-ggplot@main/promo/output/rcoder-wide-voice.mp4)
+[<img src="../promo/output/en/cover-wide.png" width="760" alt="Play the English demo of chart recreation, color changes and installation">](https://cdn.jsdelivr.net/gh/shalom-lab/dsh-rcoder-ggplot@main/promo/output/en/rcoder-wide-voice.mp4)
 
-[▶ Watch the 39-second demo in Mandarin](https://cdn.jsdelivr.net/gh/shalom-lab/dsh-rcoder-ggplot@main/promo/output/rcoder-wide-voice.mp4) · [Installation guide in English](https://shalom-lab.github.io/dsh-rcoder-ggplot/?lang=en#guide) · [Download MP4](https://github.com/shalom-lab/dsh-rcoder-ggplot/raw/refs/heads/main/promo/output/rcoder-wide-voice.mp4?download=1)
+[▶ Watch the 29-second demo in English](https://cdn.jsdelivr.net/gh/shalom-lab/dsh-rcoder-ggplot@main/promo/output/en/rcoder-wide-voice.mp4) · [Installation guide in English](https://shalom-lab.github.io/dsh-rcoder-ggplot/?lang=en#guide) · [Download MP4](https://github.com/shalom-lab/dsh-rcoder-ggplot/raw/refs/heads/main/promo/output/en/rcoder-wide-voice.mp4?download=1)
 
 ## 📸 From chat to chart
 
