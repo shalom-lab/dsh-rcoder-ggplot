@@ -13,6 +13,12 @@
 
 **dsh-rcoder-ggplot** 是 DeepSeek Harness（DSH）的图表插件，在 DSH 中显示为 **Rcoder 作图**。上传参考图进行复刻，或直接描述想制作的图表，模型生成 R 代码，再用你电脑上的 R 绘图。也支持上传自己的数据用于统计与绘图，继续对话调整作品，或参与共创图库。
 
+## 先看 39 秒演示
+
+[![播放中文配音演示，看看如何从参考图生成 R 代码、对话换色和安装插件](https://raw.githubusercontent.com/shalom-lab/dsh-rcoder-ggplot/main/promo/output/cover-wide.png)](https://cdn.jsdelivr.net/gh/shalom-lab/dsh-rcoder-ggplot@main/promo/output/rcoder-wide-voice.mp4)
+
+[▶ 播放中文配音版](https://cdn.jsdelivr.net/gh/shalom-lab/dsh-rcoder-ggplot@main/promo/output/rcoder-wide-voice.mp4) · [下载 MP4](https://github.com/shalom-lab/dsh-rcoder-ggplot/raw/refs/heads/main/promo/output/rcoder-wide-voice.mp4?download=1) · 最后 15 秒演示安装
+
 ## ✨ 能做什么
 
 - **复刻图表**：模仿参考图的布局、配色和标注，支持视觉比对与微调。
@@ -43,6 +49,10 @@ dsh-rcoder-ggplot
 进入 **设置 → Rcoder 设置**，点击自动检测并测试 R。未检测到时，手动选择 R 安装目录或 `Rscript` 可执行文件；缺少绘图包时可开启自动安装。
 
 ## 💬 开始使用
+
+手边没有参考图？在新对话中点击 **用示例图试试**，插件会放入一张柱状图和复刻要求。选好能看图的模型，点击 **发送**。出图后可以接着说“把柱子换成蓝色和紫色，其他地方保持不变”。
+
+使用自己的图片时，按下面三步操作。
 
 1. 在输入框底部选择模型。
 2. 上传参考图片或数据文件，输入作图要求。
