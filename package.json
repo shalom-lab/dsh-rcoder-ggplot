@@ -1,15 +1,22 @@
 {
-  "version": "1.1.5",
+  "version": "1.1.6",
   "license": "MIT",
   "homepage": "https://www.npmjs.com/package/dsh-rcoder-ggplot",
   "keywords": [
     "dsh-plugin",
+    "deepseek-harness",
     "rcoder",
     "r",
-    "ggplot"
+    "ggplot",
+    "ggplot2",
+    "chart-replication",
+    "data-visualization",
+    "R语言",
+    "图表复刻",
+    "科研绘图"
   ],
   "type": "module",
-  "description": "dsh-rcoder-ggplot — recreate reference charts and create editable R visualizations in DeepSeek Harness.",
+  "description": "Rcoder 作图 — DeepSeek Harness plugin that recreates charts from images, generates editable R code and renders plots locally with ggplot2 and other R packages.",
   "exports": {
     ".": "./index.js",
     "./client": "./client.js",

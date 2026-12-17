@@ -169,6 +169,14 @@ return RcoderSyntax.highlightR })()
       gallery: '本次作品',
       uncategorized: '未分类',
       submitChart: '投稿到共创库',
+      sharePlugin: '分享 Rcoder 插件',
+      openGallerySite: '打开网页版共创图库',
+      copyIntro: '复制推荐语',
+      shareIntro: '让 AI 帮您做 R 语言图表。把参考图发给 Rcoder，就能复刻图表，拿到可编辑的 R 代码。',
+      shareStar: '如果觉得好用，欢迎在 GitHub 点个 Star！',
+      shareInstall: '在 DeepSeek Harness 中打开「插件管理 → 添加插件 → npm 来源」，输入 dsh-rcoder-ggplot 即可安装。',
+      copyLink: '复制链接',
+      weibo: '微博',
       submitChartHint: '核对后直接提交图片和 R 代码，等待管理员审核。',
       chartTitle: '标题（最多 10 字）',
       chartCategory: '分类',
@@ -375,6 +383,14 @@ return RcoderSyntax.highlightR })()
       gallery: 'Conversation creations',
       uncategorized: 'Uncategorized',
       submitChart: 'Submit to shared library',
+      sharePlugin: 'Share the Rcoder plugin',
+      openGallerySite: 'Open the community gallery online',
+      copyIntro: 'Copy message',
+      shareIntro: 'Let AI help you plot in R. Send Rcoder a chart image, adjust the colors in chat and get editable R code.',
+      shareStar: 'If you find Rcoder useful, give it a star on GitHub!',
+      shareInstall: 'In DeepSeek Harness, go to Plugins → Add plugin → npm and install dsh-rcoder-ggplot.',
+      copyLink: 'Copy link',
+      weibo: 'Weibo',
       submitChartHint: 'Review the image and R code before submitting for administrator approval.',
       chartTitle: 'Title (up to 10 characters)',
       chartCategory: 'Category',
@@ -452,6 +468,14 @@ return RcoderSyntax.highlightR })()
     // BEGIN GENERATED EXTRA LOCALES
     const EXTRA_LOCALES = {
   "ja": {
+    "openGallerySite": "ウェブ版の共有ギャラリーを開く",
+    "shareStar": "気に入ったら GitHub でスターをお願いします！",
+    "copyIntro": "紹介文をコピー",
+    "shareIntro": "Rcoder に参考図を送ると、編集できる R コードが生成され、手元のパソコンで作図できます。",
+    "shareInstall": "DeepSeek Harness で「プラグイン → プラグインを追加 → npm」を開き、dsh-rcoder-ggplot をインストールしてください。",
+    "sharePlugin": "Rcoder プラグインを共有",
+    "copyLink": "リンクをコピー",
+    "weibo": "Weibo",
     "defaultImagePrompt": "この図を再現してください。",
     "visualRefinement": "参照画像と自動比較して調整",
     "defaultDataPrompt": "このデータを分析してください。",
@@ -656,6 +680,14 @@ return RcoderSyntax.highlightR })()
     "assistant": "Rcoder"
   },
   "es": {
+    "openGallerySite": "Abrir la galería comunitaria en la web",
+    "shareStar": "Si te resulta útil, ¡dale una estrella en GitHub!",
+    "copyIntro": "Copiar mensaje",
+    "shareIntro": "Dale a Rcoder una imagen de un gráfico para obtener código R editable y dibujarlo en tu equipo.",
+    "shareInstall": "En DeepSeek Harness, ve a Plugins → Añadir plugin → npm e instala dsh-rcoder-ggplot.",
+    "sharePlugin": "Compartir el complemento Rcoder",
+    "copyLink": "Copiar enlace",
+    "weibo": "Weibo",
     "defaultImagePrompt": "Recrea este gráfico.",
     "visualRefinement": "Comparar y ajustar automáticamente con la referencia",
     "defaultDataPrompt": "Analiza este archivo de datos.",
@@ -860,6 +892,14 @@ return RcoderSyntax.highlightR })()
     "assistant": "Rcoder"
   },
   "fr": {
+    "openGallerySite": "Ouvrir la galerie communautaire en ligne",
+    "shareStar": "Si Rcoder vous plaît, laissez une étoile sur GitHub !",
+    "copyIntro": "Copier le message",
+    "shareIntro": "Envoyez un graphique à Rcoder pour obtenir du code R modifiable et le reproduire sur votre ordinateur.",
+    "shareInstall": "Dans DeepSeek Harness, ouvrez Extensions → Ajouter une extension → npm et installez dsh-rcoder-ggplot.",
+    "sharePlugin": "Partager le plugin Rcoder",
+    "copyLink": "Copier le lien",
+    "weibo": "Weibo",
     "defaultImagePrompt": "Reproduisez ce graphique.",
     "visualRefinement": "Comparer et affiner automatiquement selon la référence",
     "defaultDataPrompt": "Analysez ce fichier de données.",
@@ -1064,6 +1104,14 @@ return RcoderSyntax.highlightR })()
     "assistant": "Rcoder"
   },
   "de": {
+    "openGallerySite": "Community-Galerie im Browser öffnen",
+    "shareStar": "Wenn dir Rcoder gefällt, gib dem Projekt einen Stern auf GitHub!",
+    "copyIntro": "Text kopieren",
+    "shareIntro": "Mit Rcoder lässt sich ein Diagramm aus einem Bild als bearbeitbarer R-Code auf dem eigenen Rechner nachzeichnen.",
+    "shareInstall": "In DeepSeek Harness unter Plugins → Plugin hinzufügen → npm das Paket dsh-rcoder-ggplot installieren.",
+    "sharePlugin": "Rcoder-Plugin teilen",
+    "copyLink": "Link kopieren",
+    "weibo": "Weibo",
     "defaultImagePrompt": "Bitte dieses Diagramm nachbilden.",
     "visualRefinement": "Automatisch mit der Vorlage vergleichen und verfeinern",
     "defaultDataPrompt": "Bitte diese Datendatei analysieren.",
@@ -1268,6 +1316,14 @@ return RcoderSyntax.highlightR })()
     "assistant": "Rcoder"
   },
   "ru": {
+    "openGallerySite": "Открыть галерею сообщества в браузере",
+    "shareStar": "Если Rcoder вам пригодился, поставьте звезду на GitHub!",
+    "copyIntro": "Скопировать текст",
+    "shareIntro": "Отправьте Rcoder изображение графика, чтобы получить редактируемый код R и построить график на своём компьютере.",
+    "shareInstall": "В DeepSeek Harness откройте «Плагины → Добавить плагин → npm» и установите dsh-rcoder-ggplot.",
+    "sharePlugin": "Поделиться плагином Rcoder",
+    "copyLink": "Копировать ссылку",
+    "weibo": "Weibo",
     "defaultImagePrompt": "Воссоздайте этот график.",
     "visualRefinement": "Автоматически сравнивать и уточнять по образцу",
     "defaultDataPrompt": "Проанализируйте этот файл данных.",
@@ -1472,6 +1528,14 @@ return RcoderSyntax.highlightR })()
     "assistant": "Rcoder"
   },
   "pt": {
+    "openGallerySite": "Abrir a galeria da comunidade na web",
+    "shareStar": "Se o Rcoder for útil para você, deixe uma estrela no GitHub!",
+    "copyIntro": "Copiar mensagem",
+    "shareIntro": "Envie a imagem de um gráfico ao Rcoder para obter código R editável e recriar o gráfico no seu computador.",
+    "shareInstall": "No DeepSeek Harness, abra Plugins → Adicionar plugin → npm e instale dsh-rcoder-ggplot.",
+    "sharePlugin": "Compartilhar o plugin Rcoder",
+    "copyLink": "Copiar link",
+    "weibo": "Weibo",
     "defaultImagePrompt": "Recrie este gráfico.",
     "visualRefinement": "Comparar e refinar automaticamente com a referência",
     "defaultDataPrompt": "Analise este arquivo de dados.",
@@ -1791,6 +1855,27 @@ return RcoderSyntax.highlightR })()
     const WORKBENCH_CSS = `
 .rcoder-workbench{--rc-accent:#1d4ed8;--rc-surface:var(--dsw-alias-bg-base);--rc-soft:color-mix(in srgb,var(--dsw-alias-bg-base) 94%,var(--dsw-alias-label-primary));--rc-line:color-mix(in srgb,var(--dsw-alias-label-primary) 10%,var(--dsw-alias-bg-base));}
 .rcoder-topbar{height:58px!important;padding:0 22px!important;gap:12px!important;border-bottom-color:var(--rc-line)!important;}
+.rcoder-topbar [role=status]{min-width:0}
+.rcoder-top-actions{display:flex;align-items:center;flex:none;gap:4px}
+.rcoder-top-actions a:focus-visible{outline:2px solid var(--rc-accent);outline-offset:2px}
+.rcoder-repo{display:inline-flex;align-items:center;justify-content:center;border-radius:7px}
+.rcoder-share-open,.rcoder-share button,.rcoder-share a{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:7px;padding:0 10px;height:34px;background:var(--rc-soft);color:inherit;font:inherit;cursor:pointer;text-decoration:none}
+.rcoder-repo,.rcoder-share-open,.rcoder-share .rcoder-share-close{width:30px;height:30px;padding:0;flex:none;background:transparent;color:var(--dsw-alias-label-secondary)}
+.rcoder-repo:hover,.rcoder-share-open:hover,.rcoder-share button:hover,.rcoder-share a:hover{background:var(--rc-line);color:var(--dsw-alias-label-primary)}
+.rcoder-share{width:min(380px,92vw);box-sizing:border-box;margin:auto;border:1px solid var(--rc-line);border-radius:12px;padding:16px 18px;background:var(--rc-surface);color:var(--dsw-alias-label-primary);box-shadow:0 16px 48px #0003;font-size:13px}
+.rcoder-share::backdrop{background:#10182766;backdrop-filter:blur(2px)}
+.rcoder-share-row{display:flex;align-items:center;gap:8px}
+.rcoder-share-row>*{flex:1}
+.rcoder-share textarea{width:100%;box-sizing:border-box;border:1px solid var(--rc-line);border-radius:7px;color:inherit;background:var(--rc-soft);padding:10px 12px;font:inherit;line-height:1.6;margin:12px 0;display:block;resize:none;overflow-wrap:anywhere;field-sizing:content;max-height:50vh;user-select:text}
+.rcoder-share-row button{height:auto;min-height:34px;padding-block:5px}
+.rcoder-share .rcoder-share-copy{background:var(--rc-accent);color:white}
+.rcoder-share-row:last-child{margin-top:14px;border-top:1px solid var(--rc-line);padding-top:10px;gap:2px;flex-wrap:wrap}
+.rcoder-share-row a{background:transparent;color:var(--dsw-alias-label-secondary);padding:0 6px;flex:1 0 auto;white-space:nowrap}
+.rcoder-share-row .rcoder-star{color:inherit;font-weight:600}
+.rcoder-star svg{color:#d69817}
+.rcoder-share .rcoder-share-copy:hover{background:#1842b6;color:white}
+.rcoder-share a:focus-visible{outline:2px solid var(--rc-accent);outline-offset:2px}
+@media(max-width:480px){.rcoder-topbar>a span,.rcoder-topbar [role=status] span+span{display:none}.rcoder-topbar [role=status]{padding:0!important;border:0!important}}
 .rcoder-tabs{padding:3px;background:var(--rc-soft);border:1px solid var(--rc-line);border-radius:10px;gap:3px!important;}
 .rcoder-tabs button{min-width:64px;padding:6px 14px!important;transition:background .15s,color .15s;}
 .rcoder-tabs button[aria-selected=true]{background:var(--rc-surface)!important;color:var(--rc-accent)!important;box-shadow:0 1px 4px #00000012;}
@@ -2145,7 +2230,7 @@ return RcoderSyntax.highlightR })()
       }, h('path', { d: 'M6 4h6.1c3.05 0 5.05 1.7 5.05 4.25 0 1.95-1.15 3.35-3.05 3.95l3.55 6.55H14.5l-3.3-6.2H9.15v6.2H6V4zm3.15 2.4v3.85h2.75c1.55 0 2.4-.75 2.4-1.95s-.85-1.9-2.4-1.9H9.15z' }))
     }
 
-    function Button({ children, onClick, disabled, variant = 'ghost', title, type = 'button', style, 'aria-expanded': expanded }) {
+    function Button({ children, onClick, disabled, variant = 'ghost', title, type = 'button', style, 'aria-expanded': expanded, 'aria-label': label, 'aria-haspopup': popup }) {
       const base = {
         display: 'inline-flex',
         alignItems: 'center',
@@ -2188,7 +2273,7 @@ return RcoderSyntax.highlightR })()
           borderColor: 'transparent',
         })
       }
-      return h('button', { type, title, onClick, disabled, 'aria-expanded': expanded, className: 'rcoder-button', style: base }, children)
+      return h('button', { type, title, onClick, disabled, 'aria-label': label, 'aria-haspopup': popup, 'aria-expanded': expanded, className: 'rcoder-button', style: base }, children)
     }
 
     function Pill({ children, tone = 'idle', style, className }) {
@@ -4901,7 +4986,7 @@ return RcoderSyntax.highlightR })()
                 )
               : null,
             allowUpload && hasPlots && artifact.code ? h(Button, {
-              onClick: () => setUploadOpen(true), title: t('submitChart'),
+              onClick: () => setUploadOpen(true), title: t('submitChart'), 'aria-label': t('submitChart'), 'aria-haspopup': 'dialog',
               style: { width: 28, height: 28, padding: 0 },
             }, h(ShareIcon, { size: 17 })) : null,
             hasPlots
@@ -5572,6 +5657,82 @@ return RcoderSyntax.highlightR })()
     function turnMessages(messages, user, answer, retry) {
       if (!retry) return [...messages, user, answer]
       return messages.map(item => item.id === user.id ? user : item.id === answer.id ? answer : item)
+    }
+
+    // Never include the host URL, workspace, current chart or conversation.
+    const pluginURL = 'https://github.com/shalom-lab/dsh-rcoder-ggplot'
+    function GallerySiteLink({ t }) {
+      const label = t('openGallerySite')
+      const language = t('uiLanguage') === 'zh' ? '' : '?lang=en'
+      return h('a', {
+        className: 'rcoder-repo', href: 'https://shalom-lab.github.io/dsh-rcoder-ggplot/' + language + '#gallery',
+        target: '_blank', rel: 'noopener noreferrer', title: label, 'aria-label': label,
+      }, h(ImageIcon, { size: 17 }))
+    }
+    function RepositoryLink() {
+      const label = 'GitHub · dsh-rcoder-ggplot'
+      return h('a', {
+        className: 'rcoder-repo', href: pluginURL, target: '_blank', rel: 'noopener noreferrer',
+        title: label, 'aria-label': label,
+      }, h('svg', { width: 17, height: 17, viewBox: '0 0 16 16', fill: 'currentColor', 'aria-hidden': true },
+        h('path', { d: 'M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z' })))
+    }
+
+    function PluginShare({ t }) {
+      const dialog = React.useRef(null)
+      const input = React.useRef(null)
+      const [feedback, setFeedback] = React.useState('')
+      const url = encodeURIComponent(pluginURL)
+      const title = t('sharePlugin')
+      const message = [t('shareIntro'), t('shareInstall'), t('shareStar') + '\n' + pluginURL].join('\n\n')
+      const text = encodeURIComponent(t('shareIntro') + '\n' + t('shareStar'))
+      const platforms = [
+        ['X', `https://twitter.com/intent/tweet?url=${url}&text=${text}`],
+        [t('weibo'), `https://service.weibo.com/share/share.php?url=${url}&title=${text}`],
+        ['LinkedIn', `https://www.linkedin.com/sharing/share-offsite/?url=${url}`],
+      ]
+      async function copy(kind) {
+        const value = kind === 'link' ? pluginURL : message
+        try {
+          await navigator.clipboard.writeText(value)
+          setFeedback(kind)
+        } catch {
+          input.current?.focus()
+          input.current?.setSelectionRange(message.length - value.length, message.length)
+          setFeedback('copyFailed')
+        }
+      }
+      return h(React.Fragment, null,
+        h('button', {
+          className: 'rcoder-share-open', type: 'button', title, 'aria-label': title, 'aria-haspopup': 'dialog',
+          onClick: () => { setFeedback(''); dialog.current.showModal() },
+        }, h(Icon, { size: 17 },
+          h('circle', { cx: 5, cy: 12, r: 3 }), h('circle', { cx: 18, cy: 5, r: 3 }),
+          h('circle', { cx: 18, cy: 19, r: 3 }), h('path', { d: 'M7.65 10.57l7.7-4.14M7.65 13.43l7.7 4.14' }))),
+        h('dialog', {
+          ref: dialog, className: 'rcoder-share', 'aria-label': title,
+          onClick: e => {
+            if (e.target !== e.currentTarget) return
+            const box = e.currentTarget.getBoundingClientRect()
+            if (e.clientX < box.left || e.clientX > box.right || e.clientY < box.top || e.clientY > box.bottom) dialog.current.close()
+          },
+        },
+        h('div', { className: 'rcoder-share-row' },
+          h('strong', { style: { fontSize: 15 } }, title),
+          h('button', { type: 'button', className: 'rcoder-share-close', 'aria-label': t('close'), title: t('close'), onClick: () => dialog.current.close() }, h(CloseIcon, { size: 16 }))),
+        h('textarea', { ref: input, readOnly: true, rows: 8, value: message, 'aria-label': title }),
+        h('div', { className: 'rcoder-share-row' },
+          h('button', { type: 'button', className: 'rcoder-share-copy', onClick: () => copy('intro'), 'aria-live': 'polite' },
+            h(CopyIcon, { size: 15 }), feedback === 'intro' ? t('copied') : t('copyIntro')),
+          h('button', { type: 'button', onClick: () => copy('link'), 'aria-live': 'polite' }, feedback === 'link' ? t('copied') : t('copyLink'))),
+        feedback === 'copyFailed' && h('p', { role: 'status', style: { color: COLORS.error, marginTop: 0 } }, t('copyFailed')),
+        h('div', { className: 'rcoder-share-row' },
+          h('a', { className: 'rcoder-star', href: pluginURL, target: '_blank', rel: 'noopener noreferrer', title: t('shareStar') },
+            h(Icon, { size: 15 }, h('path', { d: 'M12 2l3 6.4 7 .9-5.1 5 1.2 7-6.1-3.4-6.1 3.4 1.2-7-5.1-5 7-.9Z' })), 'GitHub Star'),
+          platforms.map(([label, href]) =>
+            h('a', { key: label, href, target: '_blank', rel: 'noopener noreferrer' }, label))),
+        ),
+      )
     }
 
     function RcoderPage(props) {
@@ -6394,7 +6555,7 @@ return RcoderSyntax.highlightR })()
             },
           },
           h('a', {
-            href: 'https://rcoder.top', target: '_blank', rel: 'noopener noreferrer',
+            href: 'https://rcoder.top', target: '_blank', rel: 'noopener noreferrer', 'aria-label': t('title'),
             style: { display: 'inline-flex', alignItems: 'center', gap: 10, color: COLORS.text, textDecoration: 'none', flex: 'none' },
           }, h(Logo, { size: 28 }), h('span', { style: { fontSize: 15, fontWeight: 650, letterSpacing: '0.01em', whiteSpace: 'nowrap' } }, t('title'))),
           h('div', { className: 'rcoder-tabs', role: 'tablist', 'aria-label': t('title'), style: { display: 'flex', gap: 4, marginLeft: 16 } },
@@ -6436,7 +6597,12 @@ return RcoderSyntax.highlightR })()
             }),
             h('span', { style: { overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' } }, statusLabel),
           ),
-          h(Button, { onClick: () => { if (!props.openSettings?.()) setUploadNotice(t('settingsUnavailable')) }, title: t('settings'), style: { width: 30, padding: 0 } }, h(SlidersIcon, { size: 17 })),
+          h('div', { className: 'rcoder-top-actions' },
+            h(GallerySiteLink, { t }),
+            h(PluginShare, { t }),
+            h(RepositoryLink),
+            h(Button, { onClick: () => { if (!props.openSettings?.()) setUploadNotice(t('settingsUnavailable')) }, title: t('settings'), style: { width: 30, height: 30, padding: 0 } }, h(SlidersIcon, { size: 17 })),
+          ),
         ),
         error
           ? h(
@@ -6849,6 +7015,9 @@ return RcoderSyntax.highlightR })()
     }
     if (typeof window !== 'undefined' && window.__RCODER_TEST__) {
       exported.__test = {
+        PluginShare,
+        RepositoryLink,
+        GallerySiteLink,
         ArtifactDialog,
         RPathPanel,
         submissionTitle,

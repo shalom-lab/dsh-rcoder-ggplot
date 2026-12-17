@@ -4,14 +4,16 @@
 
 <img src="icon.svg" alt="dsh-rcoder-ggplot" width="96" />
 
-**复刻参考图，制作可运行、可修改的 R 图表。**
+**Rcoder 作图 · DeepSeek Harness 的 R 图表复刻与科研绘图插件**
 
 [![DSH Plugin](https://img.shields.io/badge/DeepSeek_Harness-Plugin-1d4ed8)](https://github.com/deepseek-ai/deepseek-harness)
 [![MIT](https://img.shields.io/badge/License-MIT-16a34a)](LICENSE)
 
+[浏览共创图库](https://shalom-lab.github.io/dsh-rcoder-ggplot/#gallery) · [使用说明](https://shalom-lab.github.io/dsh-rcoder-ggplot/#guide) · [查看插件安装包](https://www.npmjs.com/package/dsh-rcoder-ggplot)
+
 </div>
 
-**dsh-rcoder-ggplot** 是 DeepSeek Harness（DSH）的图表插件，在 DSH 中显示为 **Rcoder 作图**。上传参考图进行复刻，或直接描述想制作的图表，模型生成 R 代码，再用你电脑上的 R 绘图。也支持上传自己的数据用于统计与绘图，继续对话调整作品，或参与共创图库。
+在 DeepSeek Harness（DSH）中打开 **Rcoder 作图**，发一张参考图，就能生成可编辑的 R 代码，在本机用 ggplot2 等 R 包绘图。你也可以上传自己的数据，继续对话调整布局和配色，或在共创图库里查看其他图表的代码。
 
 ## 先看 39 秒演示
 
@@ -61,6 +63,8 @@ dsh-rcoder-ggplot
 例如：**“复刻这张图的布局和配色，把横轴标签改成中文。”**
 
 满意后可下载图片，或通过作品详情中的分享按钮投稿。聊天记录保存在当前浏览器；共创页面点击刷新可同步最新作品。
+
+想把插件推荐给同事？点击顶栏的 **分享 Rcoder 插件**，复制带安装步骤的推荐语或公开仓链接。分享插件不会上传对话和作品。
 
 R 代码以当前用户权限运行，可在设置中关闭自动运行和自动安装。数据文件保存在本机，所选模型会收到文件路径、列名和内容预览。投稿前可以单独修改公开的 R 代码，请检查其中的路径和私人数据。
 
