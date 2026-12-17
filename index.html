@@ -22,7 +22,7 @@
 <meta name="twitter:image" content="https://shalom-lab.github.io/dsh-rcoder-ggplot/cover.webp">
 <meta name="twitter:url" content="https://shalom-lab.github.io/dsh-rcoder-ggplot/">
 <link rel="stylesheet" href="gallery.css?v=2">
-<script defer src="gallery.js?v=2"></script>
+<script defer src="gallery.js?v=3"></script>
 </head>
 <body>
 <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -54,9 +54,9 @@
 <div><div class="eyebrow"><span></span>DeepSeek Harness <span data-en="Plugin">插件</span></div>
 <h1><span data-en="From a chart">从一张参考图</span><br><em data-en="to editable R code.">到可编辑的 R 代码</em></h1>
 <p data-en="Rcoder writes the script and runs it in R on your computer. Refine the colors or layout in chat, then copy the code.">Rcoder 生成可编辑的 R 代码，在你的电脑上绘图。想换配色、改布局，接着对话就行。</p>
-<div class="row"><a href="#guide" class="primary" data-en="Get started">开始使用</a><button class="watch" data-watch><svg><use href="#play"/></svg><span data-en="Watch demo · 39s">观看演示 · 39 秒</span></button></div>
+<div class="row"><a href="#guide" class="primary" data-en="Get started">开始使用</a><button class="watch" data-watch><svg><use href="#play"/></svg><span data-en="Watch demo · 29s">观看演示 · 39 秒</span></button></div>
 </div>
-<button class="poster" data-watch aria-label="播放中文演示" data-label="Play demo in Mandarin"><img src="cover.webp" loading="lazy" alt="" width="1440" height="810"><span><svg><use href="#play"/></svg></span></button>
+<button class="poster" data-watch aria-label="播放中文演示" data-label="Play demo in English"><img id="demoCover" loading="lazy" alt="" width="1440" height="810"><span><svg><use href="#play"/></svg></span></button>
 </div>
 <div class="row sectionTitle"><h2 data-en="From the community">共创精选</h2><div class="space"></div><a href="#gallery"><span data-en="Browse gallery">全部图表</span><svg><use href="#right"/></svg></a></div>
 <div id="featured"></div><p id="featuredStatus" role="status"></p>
@@ -122,8 +122,8 @@
 <input id="package" data-label="Package name" readonly value="dsh-rcoder-ggplot" aria-label="插件包名"><button id="copyName" data-en="Copy name" class="primary">复制包名</button>
 <button class="demo" data-watch data-en="Watch installation · 0:24">看安装演示 · 从 00:24 开始</button></dialog>
 <dialog id="videoDialog" aria-labelledby="videoName">
-<div class="row"><h2 id="videoName" data-en="Rcoder demo · Mandarin">Rcoder 作图演示</h2><div class="space"></div><button data-close data-label="Close" aria-label="关闭"><svg><use href="#close"/></svg></button></div>
-<video controls playsinline id="movie" preload="none" poster="cover.webp"></video>
-<a class="demo" href="https://github.com/shalom-lab/dsh-rcoder-ggplot/raw/refs/heads/main/promo/output/rcoder-wide-voice.mp4" target="_blank" rel="noreferrer" data-en="Trouble playing? Open on GitHub ↗">播放不畅？在 GitHub 打开 ↗</a>
+<div class="row"><h2 id="videoName" data-en="Rcoder Charts demo">Rcoder 作图演示</h2><div class="space"></div><button data-close data-label="Close" aria-label="关闭"><svg><use href="#close"/></svg></button></div>
+<video controls playsinline id="movie" preload="none"></video>
+<a id="videoFallback" class="demo" target="_blank" rel="noreferrer" data-en="Trouble playing? Open on GitHub ↗">播放不畅？在 GitHub 打开 ↗</a>
 </dialog>
 </body></html>

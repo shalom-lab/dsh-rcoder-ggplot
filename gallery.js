@@ -3,6 +3,10 @@ const $ = id => document.getElementById(id)
 const base = document.querySelector('link[rel=canonical]').href
 const en=new URLSearchParams(location.search).get('lang')==='en'
 const t=(zh,english)=>en?english:zh
+const demoCover=t('cover.webp','cover-en.webp')
+const demoPath='promo/output/'+t('','en/')+'rcoder-wide-voice.mp4'
+$('demoCover').src=$('movie').poster=demoCover
+$('videoFallback').href='https://github.com/shalom-lab/dsh-rcoder-ggplot/raw/refs/heads/main/'+demoPath
 document.documentElement.lang=t('zh-CN','en')
 for(const node of document.querySelectorAll('[data-en]')) if(en) node.textContent=node.dataset.en
 for(const node of document.querySelectorAll('[data-label]')){
@@ -226,7 +230,7 @@ function step(n){
   if(item)show(item,$('showCode').getAttribute('aria-pressed')==='true')
 }
 function shareImage(item){
-  return item?item.image:route==='products'?$('workspace').getAttribute('src'):'cover.webp'
+  return item?item.image:route==='products'?$('workspace').getAttribute('src'):demoCover
 }
 function share(item){
   const link=shareUrl(item)
@@ -299,7 +303,7 @@ $('copyImage').onclick=async()=>{
 for(const button of document.querySelectorAll('[data-watch]'))button.onclick=()=>{
   const movie=$('movie')
   $('videoDialog').showModal()
-  if(!movie.src)movie.src='https://cdn.jsdelivr.net/gh/shalom-lab/dsh-rcoder-ggplot@main/promo/output/rcoder-wide-voice.mp4'
+  if(!movie.src)movie.src='https://cdn.jsdelivr.net/gh/shalom-lab/dsh-rcoder-ggplot@main/'+demoPath
   movie.currentTime=button.closest('#about')?0:24
   movie.play().catch(()=>{})
 }
