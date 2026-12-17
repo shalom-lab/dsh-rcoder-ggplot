@@ -5,24 +5,24 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; connect-src 'self' https://rcoder-chart-library.shalom-lab.workers.dev; img-src 'self'; media-src 'self' https://cdn.jsdelivr.net; base-uri 'none'; form-action 'none'">
-<title>Rcoder 作图 · 从参考图生成可编辑的 R 代码</title>
+<title>共创图库 · Rcoder</title>
 <meta name="description" content="按图表类型、标签和关键词浏览 Rcoder 社区的科研图表，查看大图、复制 R 代码，在 DeepSeek Harness 中复刻和修改。">
 <link rel="canonical" href="https://shalom-lab.github.io/dsh-rcoder-ggplot/">
 <link rel="icon" href="icon.svg">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:site_name" content="Rcoder">
-<meta property="og:title" content="Rcoder 作图 · 从参考图生成可编辑的 R 代码">
+<meta property="og:title" content="共创图库 · Rcoder">
 <meta property="og:description" content="找到喜欢的图表，查看它的 R 代码。">
 <meta property="og:url" content="https://shalom-lab.github.io/dsh-rcoder-ggplot/">
 <meta property="og:image" content="https://shalom-lab.github.io/dsh-rcoder-ggplot/cover.webp">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Rcoder 作图 · 从参考图生成可编辑的 R 代码">
+<meta name="twitter:title" content="共创图库 · Rcoder">
 <meta name="twitter:description" content="找到喜欢的图表，查看它的 R 代码。">
 <meta name="twitter:image" content="https://shalom-lab.github.io/dsh-rcoder-ggplot/cover.webp">
 <meta name="twitter:url" content="https://shalom-lab.github.io/dsh-rcoder-ggplot/">
-<link rel="stylesheet" href="gallery.css">
-<script defer src="gallery.js"></script>
+<link rel="stylesheet" href="gallery.css?v=2">
+<script defer src="gallery.js?v=2"></script>
 </head>
 <body>
 <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -36,11 +36,12 @@
 <symbol id="play" viewBox="0 0 24 24"><path d="M7 5v14l12-7Z" fill="currentColor"/></symbol>
 </svg>
 <header><div class="wrap row">
-<a class="brand" href="#home"><img src="icon.svg" alt="" width="32" height="32">Rcoder</a>
+<a class="brand" href="#gallery"><img src="icon.svg" alt="" width="32" height="32">Rcoder</a>
 <div class="links">
-<a href="#home" data-en="Home">首页</a>
-<a href="#gallery" data-en="Gallery">共创图库</a>
-<a href="#guide" data-en="Guide">使用说明</a></div>
+<a href="#gallery" data-en="Gallery" aria-current="page">共创图库</a>
+<a href="#about" data-en="Plugin">插件介绍</a>
+<a href="#guide" data-en="Installation">安装说明</a>
+<a href="#products" data-en="Products">相关产品</a></div>
 <div class="space"></div>
 <a id="language" href="?lang=en" lang="en">EN</a>
 <button id="shareSite" data-label="Share" aria-label="分享"><svg><use href="#share"/></svg></button>
@@ -48,20 +49,20 @@
 <button class="primary" id="install" data-en="Install">安装插件</button>
 </div></header>
 <main class="wrap">
-<section id="home" class="narrow">
+<section id="about" class="narrow" hidden>
 <div class="hero">
 <div><div class="eyebrow"><span></span>DeepSeek Harness <span data-en="Plugin">插件</span></div>
 <h1><span data-en="From a chart">从一张参考图</span><br><em data-en="to editable R code.">到可编辑的 R 代码</em></h1>
 <p data-en="Rcoder writes the script and runs it in R on your computer. Refine the colors or layout in chat, then copy the code.">Rcoder 生成可编辑的 R 代码，在你的电脑上绘图。想换配色、改布局，接着对话就行。</p>
 <div class="row"><a href="#guide" class="primary" data-en="Get started">开始使用</a><button class="watch" data-watch><svg><use href="#play"/></svg><span data-en="Watch demo · 39s">观看演示 · 39 秒</span></button></div>
 </div>
-<button class="poster" data-watch aria-label="播放中文演示" data-label="Play demo in Mandarin"><img src="cover.webp" alt="" width="1440" height="810"><span><svg><use href="#play"/></svg></span></button>
+<button class="poster" data-watch aria-label="播放中文演示" data-label="Play demo in Mandarin"><img src="cover.webp" loading="lazy" alt="" width="1440" height="810"><span><svg><use href="#play"/></svg></span></button>
 </div>
 <div class="row sectionTitle"><h2 data-en="From the community">共创精选</h2><div class="space"></div><a href="#gallery"><span data-en="Browse gallery">全部图表</span><svg><use href="#right"/></svg></a></div>
-<div id="featured"></div><p id="homeStatus" role="status"></p>
+<div id="featured"></div><p id="featuredStatus" role="status"></p>
 </section>
 <section id="guide" class="narrow" hidden>
-<h1 data-en="Your first chart with Rcoder">用 Rcoder 画第一张图</h1>
+<h1 data-en="Install Rcoder in DeepSeek Harness">在 DeepSeek Harness 中安装 Rcoder 作图</h1>
 <ol>
 <li><h2 data-en="Prepare your computer">准备环境</h2>
 <p><span data-en="Install">先安装</span> <a href="https://github.com/deepseek-ai/deepseek-harness" target="_blank" rel="noreferrer">DeepSeek Harness</a> <span data-en="and">和</span> <a href="https://cran.r-project.org/" target="_blank" rel="noreferrer">R</a><span data-en=". In DSH, choose a model that supports images.">，在 DSH 里配置一个能看图的模型。</span></p></li>
@@ -74,7 +75,20 @@
 <p data-en="In the gallery, open a chart to copy its image or script. Review community code before running it locally.">打开共创图库里的作品，就能复制图片和 R 代码。运行社区代码前，请先检查脚本。</p>
 <a href="#gallery" class="primary" data-en="Browse gallery">浏览共创图库</a></li></ol>
 </section>
-<section id="gallery" hidden>
+<section id="products" class="narrow" hidden>
+<div class="hero">
+<div>
+<div class="eyebrow"><span></span>rcoder.top</div>
+<h1 data-en="Rcoder Web">Rcoder 网页版</h1>
+<p data-en="Run R in your browser without installing it. Paste code from the gallery, edit it and rerun it to see the chart change.">在浏览器里就能运行 R，无需安装。把图库中的代码粘贴到工作区，改一改配色和数据，重新运行就能看到新图。</p>
+<p data-en="Connect an AI model to ask questions about a spreadsheet, plot the results and turn them into a Word report or PowerPoint slides.">连接 AI 模型后，还可以直接用中文提问，让 AI 分析表格、绘制图表，再把结果整理成 Word 报告或 PPT。</p>
+<div class="row"><a class="primary" href="https://rcoder.top/workplace" target="_blank" rel="noopener noreferrer" data-en="Open workspace ↗">打开工作台 ↗</a>
+<a href="https://rcoder.top/" target="_blank" rel="noopener noreferrer" data-en="Visit website ↗">访问官网 ↗</a></div>
+</div>
+<img id="workspace" width="1232" height="665" loading="lazy" alt="Rcoder 网页版中并排展示的 R 脚本和鸢尾花散点图">
+</div>
+</section>
+<section id="gallery">
 <section class="intro"><div><h1><span data-en="Explore R charts">探索 R 图表</span></h1><p data-en="Find a chart and copy its R code.">从一张图开始，找到它的绘图代码。</p></div>
 <label><svg><use href="#search"/></svg><input type="search" id="query" data-label="Search charts, tags or authors" placeholder="搜索图表、标签或作者" aria-label="搜索图表、标签或作者"></label></section>
 <div class="layout">

@@ -13,8 +13,15 @@ for(const node of document.querySelectorAll('[data-label]')){
 }
 $('language').textContent=t('EN','中文')
 $('language').lang=t('en','zh-CN')
-const titles={home:t(document.title,'Rcoder · Turn charts into editable R code'),gallery:t('共创图库 · Rcoder','Chart gallery · Rcoder'),guide:t('使用说明 · Rcoder','Getting started · Rcoder')}
-let route='home',sequence=[]
+const titles={
+  gallery:t(document.title,'Chart gallery · Rcoder'),
+  about:t('插件介绍 · Rcoder 作图','Rcoder plugin · Editable R charts'),
+  guide:t('安装说明 · Rcoder 作图','Installation · Rcoder'),
+  products:t('相关产品 · Rcoder 网页版','Related products · Rcoder Web'),
+}
+$('workspace').src=t('workspace-zh.webp','workspace-en.webp')
+if(en)$('workspace').alt='R script and iris scatter plot side by side in Rcoder Web'
+let route='gallery',sequence=[]
 let items = [], visible = [], category = '', current = null, pending
 const tags = new Set()
 const el = (tag, text, cls) => {
@@ -112,7 +119,7 @@ new ResizeObserver(()=>{
   if($('expand').getAttribute('aria-expanded')==='false') $('expand').hidden=$('tags').scrollHeight<=$('tags').clientHeight+1
 }).observe($('tags'))
 function hashFor(item){
-  return item?'#chart-'+item.id:route==='home'?'':'#'+route
+  return item?'#chart-'+item.id:route==='gallery'?'':'#'+route
 }
 function shareUrl(item){
   return base+(en?'?lang=en':'')+hashFor(item)
@@ -121,16 +128,17 @@ function meta(item) {
   const title=item ? item.title+' · Rcoder' : titles[route]
   const link=shareUrl(item)
   const description=item?[item.category,...item.tags].join(' · '):({
-    home:t('发一张参考图，生成可编辑的 R 代码。','Turn a reference chart into editable R code in DeepSeek Harness.'),
+    about:t('发一张参考图，生成可编辑的 R 代码。','Turn a reference chart into editable R code in DeepSeek Harness.'),
     gallery:t('浏览社区图表，复制图片或 R 代码。','Explore community charts and copy images or R scripts.'),
-    guide:t('安装 Rcoder，检查本机 R，开始绘图。','Install Rcoder, connect R and create your first chart.')
+    guide:t('安装 Rcoder，检查本机 R，开始绘图。','Install Rcoder, connect R and create your first chart.'),
+    products:t('使用 Rcoder 网页版在浏览器中运行 R、分析表格、生成图表和报告。','Run R, analyze spreadsheets and create charts and reports in Rcoder Web.')
   })[route]
   document.title=title
   document.querySelector('meta[name=description]').content=description
   document.querySelector('meta[property="og:locale"]').content=t('zh_CN','en_US')
   for(const prefix of ['og','twitter']){
     const attr=prefix==='og'?'property':'name'
-    for(const [key,value] of Object.entries({title,description,url:link,image:base+(item?item.image:'cover.webp')})){
+    for(const [key,value] of Object.entries({title,description,url:link,image:base+shareImage(item)})){
       document.querySelector('meta['+attr+'="'+prefix+':'+key+'"]').content=value
     }
   }
@@ -140,7 +148,7 @@ function meta(item) {
 function navigate(){
   const item=items.find(i=>'#chart-'+i.id===location.hash)
   const id=location.hash.slice(1)
-  route=item||id.startsWith('chart-')?'gallery':Object.hasOwn(titles,id)?id:'home'
+  route=id==='home'?'about':Object.hasOwn(titles,id)?id:'gallery'
   for(const key of Object.keys(titles)){
     $(key).hidden=key!==route
     const anchor=document.querySelector('.links a[href="#'+key+'"]')
@@ -158,7 +166,7 @@ function navigate(){
 function show(item,code=false) {
   current=item
   meta(item)
-  sequence=route==='home'?featured:visible
+  sequence=route==='about'?featured:visible
   const index=sequence.indexOf(item)
   $('name').textContent=item.title
   $('meta').textContent=[item.category,item.model,...item.tags.map(t=>'#'+t),item.submitter].filter(Boolean).join(' · ')
@@ -217,15 +225,18 @@ function step(n){
   const item=sequence[sequence.indexOf(current)+n]
   if(item)show(item,$('showCode').getAttribute('aria-pressed')==='true')
 }
+function shareImage(item){
+  return item?item.image:route==='products'?$('workspace').getAttribute('src'):'cover.webp'
+}
 function share(item){
   const link=shareUrl(item)
   const url=encodeURIComponent(link)
   const text=encodeURIComponent(item?item.title+' · Rcoder':titles[route])
   $('url').value=link
   $('shareTitle').textContent=item?t('分享图表','Share chart'):t('分享页面','Share page')
-  $('shareImage').src=item?item.image:'cover.webp'
+  $('shareImage').src=shareImage(item)
   $('shareName').textContent=item?item.title:titles[route]
-  $('shareBy').textContent=item?[item.category,item.submitter||'Rcoder'].filter(Boolean).join(' · '):'DeepSeek Harness · dsh-rcoder-ggplot'
+  $('shareBy').textContent=item?[item.category,item.submitter||'Rcoder'].filter(Boolean).join(' · '):route==='products'?'rcoder.top':'DeepSeek Harness · dsh-rcoder-ggplot'
   $('copyUrl').textContent=t('复制链接','Copy link')
   $('x').href='https://twitter.com/intent/tweet?url='+url+'&text='+text
   $('li').href='https://www.linkedin.com/sharing/share-offsite/?url='+url
@@ -289,7 +300,7 @@ for(const button of document.querySelectorAll('[data-watch]'))button.onclick=()=
   const movie=$('movie')
   $('videoDialog').showModal()
   if(!movie.src)movie.src='https://cdn.jsdelivr.net/gh/shalom-lab/dsh-rcoder-ggplot@main/promo/output/rcoder-wide-voice.mp4'
-  movie.currentTime=button.closest('#home')?0:24
+  movie.currentTime=button.closest('#about')?0:24
   movie.play().catch(()=>{})
 }
 $('videoDialog').onclose=()=>$('movie').pause()
@@ -320,11 +331,11 @@ async function load() {
     $('featured').replaceChildren(...featured.map(card))
     filters()
     render()
-    if(!items.length)$('homeStatus').textContent=$('empty').textContent
+    if(!items.length)$('featuredStatus').textContent=$('empty').textContent
   }catch{
     $('total').textContent=''
     $('empty').hidden=false
-    $('homeStatus').textContent=$('empty').textContent=t('暂时无法加载图库，请刷新重试。','Could not load charts. Please refresh.')
+    $('featuredStatus').textContent=$('empty').textContent=t('暂时无法加载图库，请刷新重试。','Could not load charts. Please refresh.')
   }
   navigate()
 }

@@ -62,6 +62,9 @@ pre{background:#122039;color:#ecf4ff;font:13px/1.7 Consolas,monospace;padding:18
 #language{font-size:13px;font-weight:600}
 #shareSite,#shareChart,.sectionTitle a,article .row button:last-child{color:var(--blue)}
 .narrow{max-width:1210px;margin:auto;padding:0 0 64px}
+#products .hero{grid-template-columns:39% 57%}
+#products h1{font-size:clamp(32px,3.4vw,46px)}
+#workspace{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line);box-shadow:0 12px 34px -12px #1e396433}
 .hero{display:grid;grid-template-columns:45% 51%;justify-content:space-between;align-items:center;padding:clamp(48px,6vw,86px) 0}
 .eyebrow{color:var(--blue);font-weight:600;display:flex;align-items:center;gap:5px;font-size:14px}
 .eyebrow span:first-child{width:19px;height:2px;background:var(--blue);margin-right:4px}
@@ -95,9 +98,14 @@ video{display:block;width:100%;aspect-ratio:16/9;max-height:68dvh;background:#11
 #x{color:#121824}#wb{color:#c14423}#li{color:#0b68bd}
 #sharing input{margin:14px 0 10px}#sharing .primary{padding:12px}
 @media(max-width:960px){#featured{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{grid-template-columns:47% 50%}.hero h1{font-size:4.4vw}.hero p{font-size:14px}.hero .row{gap:4px}.hero .primary{padding:12px 16px}}
+@media(max-width:960px){
+  .links{gap:0;margin-left:10px}.links a{padding:0 9px}
+  #products .hero{grid-template-columns:1fr;gap:18px;padding:34px 0}
+  #products p{max-width:100%}
+}
 @media(max-width:760px){
 header .row{height:auto;flex-wrap:wrap;padding-top:10px;gap:4px}
-.links{order:5;width:100%;margin:0;gap:16px}.links a{padding:12px 4px}.links a[aria-current]::after{inset:auto 3px 0}
+.links{order:5;width:100%;margin:0;gap:clamp(5px,3vw,18px);font-size:clamp(12px,3.6vw,14px)}.links a{padding:12px 3px;white-space:nowrap}.links a[aria-current]::after{inset:auto 3px 0}
 .hero{grid-template-columns:1fr;gap:28px;padding:34px 0}.hero h1{font-size:clamp(29px,8.8vw,45px);margin:14px 0}
 .hero p{margin-bottom:17px;max-width:35em}.hero .row{gap:10px}.hero .primary{font-size:14px;padding:12px 18px}
 #featured{gap:12px}.sectionTitle h2{font-size:19px}.sectionTitle{margin-bottom:9px}
