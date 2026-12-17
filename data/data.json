@@ -1,5 +1,5 @@
 {
-  "schema": 1,
+  "schema": 2,
   "items": [
     {
       "id": 14,
@@ -12,8 +12,8 @@
       ],
       "submitter": "Rcoder",
       "model": "gpt-6-luna",
-      "r2_url": "https://pub-ee889254e5d74207af61d6d7db0086ea.r2.dev/charts/2ffb5a3a-7abb-40a0-9082-db0331f0c5e8.png",
-      "create_at": "2026-12-14 03:57:11"
+      "create_at": "2026-12-14 03:57:11",
+      "image": "data/images/14-071dbbba613f4c2c.webp"
     },
     {
       "id": 13,
@@ -26,8 +26,8 @@
       ],
       "submitter": "Rcoder",
       "model": "gpt-6-luna",
-      "r2_url": "https://pub-ee889254e5d74207af61d6d7db0086ea.r2.dev/charts/7424c7fa-7413-46db-b613-41f4a1323bb4.png",
-      "create_at": "2026-12-14 03:29:10"
+      "create_at": "2026-12-14 03:29:10",
+      "image": "data/images/13-3b1b78aee4f2b5eb.webp"
     },
     {
       "id": 12,
@@ -40,8 +40,8 @@
       ],
       "submitter": "Rcoder",
       "model": "gpt-6.2-sol",
-      "r2_url": "https://pub-ee889254e5d74207af61d6d7db0086ea.r2.dev/charts/f796fc43-05d8-470d-a4b6-360e8e02e11c.png",
-      "create_at": "2026-12-11 10:21:24"
+      "create_at": "2026-12-11 10:21:24",
+      "image": "data/images/12-fe0c863698eacb96.webp"
     },
     {
       "id": 11,
@@ -54,8 +54,8 @@
       ],
       "submitter": "Rcoder",
       "model": "gpt-6.2-sol",
-      "r2_url": "https://pub-ee889254e5d74207af61d6d7db0086ea.r2.dev/charts/3c409c8d-18c7-49fb-9c10-5bf54a8bd52d.png",
-      "create_at": "2026-12-11 09:46:38"
+      "create_at": "2026-12-11 09:46:38",
+      "image": "data/images/11-64c1f82250d3fb71.webp"
     },
     {
       "id": 10,
@@ -68,8 +68,8 @@
       ],
       "submitter": "Rcoder",
       "model": "gpt-6.2-sol",
-      "r2_url": "https://pub-ee889254e5d74207af61d6d7db0086ea.r2.dev/charts/c2280641-9684-4d2c-b91b-0b746c94cd2c.png",
-      "create_at": "2026-12-11 09:45:10"
+      "create_at": "2026-12-11 09:45:10",
+      "image": "data/images/10-c9a43fccccbe87c8.webp"
     },
     {
       "id": 9,
@@ -82,8 +82,8 @@
       ],
       "submitter": "Rcoder",
       "model": "gpt-6.2-sol",
-      "r2_url": "https://pub-ee889254e5d74207af61d6d7db0086ea.r2.dev/charts/ce3861f9-4f53-443d-b251-292f27d914a1.png",
-      "create_at": "2026-12-11 09:44:01"
+      "create_at": "2026-12-11 09:44:01",
+      "image": "data/images/9-dd4226b20ad1494b.webp"
     },
     {
       "id": 8,
@@ -96,8 +96,8 @@
       ],
       "submitter": "Rcoder",
       "model": "gpt-6.2-sol",
-      "r2_url": "https://pub-ee889254e5d74207af61d6d7db0086ea.r2.dev/charts/8d67e2b9-c1ee-4be9-a648-92a94f27cc47.png",
-      "create_at": "2026-12-11 09:41:40"
+      "create_at": "2026-12-11 09:41:40",
+      "image": "data/images/8-0f9c8c7b1ca8d24c.webp"
     },
     {
       "id": 7,
@@ -109,8 +109,8 @@
       ],
       "submitter": "Rcoder",
       "model": "gpt-6.2-astra",
-      "r2_url": "https://pub-ee889254e5d74207af61d6d7db0086ea.r2.dev/charts/99d5caf2-6446-45b4-a5ca-a37da8362321.png",
-      "create_at": "2026-12-11 09:39:55"
+      "create_at": "2026-12-11 09:39:55",
+      "image": "data/images/7-648d42b66f0ea143.webp"
     },
     {
       "id": 6,
@@ -123,8 +123,8 @@
       ],
       "submitter": "Rcoder",
       "model": "gpt-6.1-sol",
-      "r2_url": "https://pub-ee889254e5d74207af61d6d7db0086ea.r2.dev/charts/f2ec18de-e781-4f3e-81e7-08d797563532.png",
-      "create_at": "2026-12-10 11:52:47"
+      "create_at": "2026-12-10 11:52:47",
+      "image": "data/images/6-eff37f609306b880.webp"
     },
     {
       "id": 5,
@@ -136,8 +136,8 @@
       ],
       "submitter": "Rcoder",
       "model": "",
-      "r2_url": "https://pub-ee889254e5d74207af61d6d7db0086ea.r2.dev/charts/524a95c2-e426-4beb-a441-6038e0793a37.png",
-      "create_at": "2026-12-03 12:55:50"
+      "create_at": "2026-12-03 12:55:50",
+      "image": "data/images/5-0d4828ae63acacd0.webp"
     },
     {
       "id": 4,
@@ -150,8 +150,8 @@
       ],
       "submitter": "Rcoder",
       "model": "",
-      "r2_url": "https://pub-ee889254e5d74207af61d6d7db0086ea.r2.dev/charts/bc52d8ce-bcbc-41c3-b0d0-d82b8f2eff8d.png",
-      "create_at": "2026-12-03 12:15:25"
+      "create_at": "2026-12-03 12:15:25",
+      "image": "data/images/4-4f5485cad85fc4c5.webp"
     },
     {
       "id": 3,
@@ -163,8 +163,8 @@
       ],
       "submitter": "Rcoder",
       "model": "",
-      "r2_url": "https://pub-ee889254e5d74207af61d6d7db0086ea.r2.dev/charts/7b2e311f-c3ad-4380-8c02-79ca7f15fef3.png",
-      "create_at": "2026-11-20 12:13:38"
+      "create_at": "2026-11-20 12:13:38",
+      "image": "data/images/3-b5c80cd99f25d30b.webp"
     },
     {
       "id": 2,
@@ -178,8 +178,8 @@
       ],
       "submitter": "Rcoder",
       "model": "",
-      "r2_url": "https://pub-ee889254e5d74207af61d6d7db0086ea.r2.dev/charts/e22e22e2-e63b-4552-be86-d59ddac62b97.png",
-      "create_at": "2026-11-16 09:34:39"
+      "create_at": "2026-11-16 09:34:39",
+      "image": "data/images/2-c3fe933846cbe239.webp"
     }
   ]
 }

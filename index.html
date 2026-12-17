@@ -4,22 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; connect-src 'self' https://rcoder-chart-library.shalom-lab.workers.dev; img-src 'self' https://pub-ee889254e5d74207af61d6d7db0086ea.r2.dev; base-uri 'none'; form-action 'none'">
-<title>Rcoder 共创图库 · R 语言科研绘图与代码示例</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; connect-src 'self' https://rcoder-chart-library.shalom-lab.workers.dev; img-src 'self'; media-src 'self' https://cdn.jsdelivr.net; base-uri 'none'; form-action 'none'">
+<title>Rcoder 作图 · 从参考图生成可编辑的 R 代码</title>
 <meta name="description" content="按图表类型、标签和关键词浏览 Rcoder 社区的科研图表，查看大图、复制 R 代码，在 DeepSeek Harness 中复刻和修改。">
 <link rel="canonical" href="https://shalom-lab.github.io/dsh-rcoder-ggplot/">
 <link rel="icon" href="icon.svg">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:site_name" content="Rcoder">
-<meta property="og:title" content="Rcoder 共创图库 · R 语言科研绘图与代码示例">
+<meta property="og:title" content="Rcoder 作图 · 从参考图生成可编辑的 R 代码">
 <meta property="og:description" content="找到喜欢的图表，查看它的 R 代码。">
 <meta property="og:url" content="https://shalom-lab.github.io/dsh-rcoder-ggplot/">
-<meta property="og:image" content="https://raw.githubusercontent.com/shalom-lab/dsh-rcoder-ggplot/main/promo/output/cover-wide.png">
+<meta property="og:image" content="https://shalom-lab.github.io/dsh-rcoder-ggplot/cover.webp">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Rcoder 共创图库 · R 语言科研绘图与代码示例">
+<meta name="twitter:title" content="Rcoder 作图 · 从参考图生成可编辑的 R 代码">
 <meta name="twitter:description" content="找到喜欢的图表，查看它的 R 代码。">
-<meta name="twitter:image" content="https://raw.githubusercontent.com/shalom-lab/dsh-rcoder-ggplot/main/promo/output/cover-wide.png">
+<meta name="twitter:image" content="https://shalom-lab.github.io/dsh-rcoder-ggplot/cover.webp">
 <meta name="twitter:url" content="https://shalom-lab.github.io/dsh-rcoder-ggplot/">
 <link rel="stylesheet" href="gallery.css">
 <script defer src="gallery.js"></script>
@@ -32,43 +32,84 @@
 <symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></symbol>
 <symbol id="left" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
 <symbol id="right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+<symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M7 5v14l12-7Z" fill="currentColor"/></symbol>
 </svg>
 <header><div class="wrap row">
-<a class="brand" href="./"><img src="icon.svg" alt="" width="32" height="32">Rcoder</a>
-<span class="divider"></span><b>共创图库</b>
+<a class="brand" href="#home"><img src="icon.svg" alt="" width="32" height="32">Rcoder</a>
+<div class="links">
+<a href="#home" data-en="Home">首页</a>
+<a href="#gallery" data-en="Gallery">共创图库</a>
+<a href="#guide" data-en="Guide">使用说明</a></div>
 <div class="space"></div>
-<button id="shareSite" title="分享图库" aria-label="分享图库"><svg><use href="#share"/></svg></button>
-<a class="github" title="GitHub 仓库" aria-label="GitHub 仓库" href="https://github.com/shalom-lab/dsh-rcoder-ggplot" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.49c-2.01.37-2.54-.49-2.7-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.8 7.8 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg></a>
-<button class="primary" id="install">安装插件</button>
+<a id="language" href="?lang=en" lang="en">EN</a>
+<button id="shareSite" data-label="Share" aria-label="分享"><svg><use href="#share"/></svg></button>
+<a class="github" data-label="GitHub repository" aria-label="GitHub 仓库" href="https://github.com/shalom-lab/dsh-rcoder-ggplot" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.49c-2.01.37-2.54-.49-2.7-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.8 7.8 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg></a>
+<button class="primary" id="install" data-en="Install">安装插件</button>
 </div></header>
 <main class="wrap">
-<section class="intro"><div><h1>探索 R 图表</h1><p>从一张图开始，找到它的绘图代码。</p></div>
-<label><svg><use href="#search"/></svg><input type="search" id="query" placeholder="搜索图表、标签或作者" aria-label="搜索图表、标签或作者"></label></section>
+<section id="home" class="narrow">
+<div class="hero">
+<div><div class="eyebrow"><span></span>DeepSeek Harness <span data-en="Plugin">插件</span></div>
+<h1><span data-en="From a chart">从一张参考图</span><br><em data-en="to editable R code.">到可编辑的 R 代码</em></h1>
+<p data-en="Rcoder writes the script and runs it in R on your computer. Refine the colors or layout in chat, then copy the code.">Rcoder 生成可编辑的 R 代码，在你的电脑上绘图。想换配色、改布局，接着对话就行。</p>
+<div class="row"><a href="#guide" class="primary" data-en="Get started">开始使用</a><button class="watch" data-watch><svg><use href="#play"/></svg><span data-en="Watch demo · 39s">观看演示 · 39 秒</span></button></div>
+</div>
+<button class="poster" data-watch aria-label="播放中文演示" data-label="Play demo in Mandarin"><img src="cover.webp" alt="" width="1440" height="810"><span><svg><use href="#play"/></svg></span></button>
+</div>
+<div class="row sectionTitle"><h2 data-en="From the community">共创精选</h2><div class="space"></div><a href="#gallery"><span data-en="Browse gallery">全部图表</span><svg><use href="#right"/></svg></a></div>
+<div id="featured"></div><p id="homeStatus" role="status"></p>
+</section>
+<section id="guide" class="narrow" hidden>
+<h1 data-en="Your first chart with Rcoder">用 Rcoder 画第一张图</h1>
+<ol>
+<li><h2 data-en="Prepare your computer">准备环境</h2>
+<p><span data-en="Install">先安装</span> <a href="https://github.com/deepseek-ai/deepseek-harness" target="_blank" rel="noreferrer">DeepSeek Harness</a> <span data-en="and">和</span> <a href="https://cran.r-project.org/" target="_blank" rel="noreferrer">R</a><span data-en=". In DSH, choose a model that supports images.">，在 DSH 里配置一个能看图的模型。</span></p></li>
+<li><h2 data-en="Add the plugin">安装插件</h2>
+<p data-en="In DSH, open Plugins → Add plugin → npm. Paste this package name, click Install and reload if prompted.">打开 DSH 的「插件管理 → 添加插件 → npm 来源」，粘贴包名，点击安装。按提示重新加载。</p>
+<div class="snippet row"><code id="guidePackage">dsh-rcoder-ggplot</code><button id="guideCopy" data-en="Copy name">复制包名</button></div>
+<button class="watch" data-watch><svg><use href="#play"/></svg><span data-en="Watch installation from 0:24">从 00:24 看安装演示</span></button></li>
+<li><h2 data-en="Connect R">检测本机 R</h2><p data-en="Go to Settings → Rcoder, auto-detect R and test it. If needed, choose your R folder or Rscript executable.">进入「设置 → Rcoder 设置」，自动检测并测试 R。检测不到时，手动选择 R 安装目录或 Rscript 文件。</p></li>
+<li><h2 data-en="Send a reference image">发送参考图</h2><p data-en="Open Rcoder in DSH. Paste a chart or try the sample. Ask it to recreate the chart, then try “Change the bars to blue and purple.”">打开「Rcoder 作图」，粘贴参考图，或点击「用示例图试试」。发送「请复刻这张图」，出图后再试试「把柱子换成蓝色和紫色」。</p>
+<p data-en="In the gallery, open a chart to copy its image or script. Review community code before running it locally.">打开共创图库里的作品，就能复制图片和 R 代码。运行社区代码前，请先检查脚本。</p>
+<a href="#gallery" class="primary" data-en="Browse gallery">浏览共创图库</a></li></ol>
+</section>
+<section id="gallery" hidden>
+<section class="intro"><div><h1><span data-en="Explore R charts">探索 R 图表</span></h1><p data-en="Find a chart and copy its R code.">从一张图开始，找到它的绘图代码。</p></div>
+<label><svg><use href="#search"/></svg><input type="search" id="query" data-label="Search charts, tags or authors" placeholder="搜索图表、标签或作者" aria-label="搜索图表、标签或作者"></label></section>
 <div class="layout">
-<aside><h2>图表分类</h2><nav id="categories" aria-label="图表分类"></nav></aside>
+<aside><h2 data-en="Categories">图表分类</h2><nav id="categories" data-label="Categories" aria-label="图表分类"></nav></aside>
 <section class="results">
-<div class="row"><h2 id="heading">全部图表</h2><span id="total" role="status">读取中…</span><div class="space"></div>
-<select id="sort" aria-label="排序"><option value="new">最新投稿</option><option value="old">最早投稿</option></select></div>
+<div class="row"><h2 id="heading">全部图表</h2><span id="total" data-en="Loading…" role="status">读取中…</span><div class="space"></div>
+<select id="sort" data-label="Sort" aria-label="排序"><option value="new" data-en="Newest first">最新投稿</option><option value="old" data-en="Oldest first">最早投稿</option></select></div>
 <button id="expand" aria-controls="tags" aria-expanded="false" hidden>展开标签</button>
-<div id="tags" aria-label="标签筛选"></div>
-<div id="grid"></div><p id="empty" hidden></p><button id="reset" hidden>清空筛选</button>
+<div id="tags" data-label="Filter by tag" aria-label="标签筛选"></div>
+<div id="grid"></div><p id="empty" hidden></p><button id="reset" data-en="Reset filters" hidden>清空筛选</button>
 <noscript>请启用 JavaScript 浏览图表。</noscript>
 </section></div>
+</section>
 </main>
 <dialog id="detail" aria-labelledby="name">
 <div class="row"><div class="info"><h2 id="name"></h2><p id="meta"></p></div><div class="space"></div>
-<button id="shareChart" title="分享这张图" aria-label="分享这张图"><svg><use href="#share"/></svg></button>
-<button data-close aria-label="关闭详情"><svg><use href="#close"/></svg></button></div>
-<div class="row tools"><button id="showImage">图片</button><button id="showCode">R 代码</button><div class="space"></div>
-<a id="original" target="_blank" rel="noopener noreferrer">查看原图 ↗</a><button id="copyCode" hidden>复制代码</button></div>
+<button id="shareChart" data-label="Share chart" aria-label="分享这张图"><svg><use href="#share"/></svg></button>
+<button data-close data-label="Close" aria-label="关闭详情"><svg><use href="#close"/></svg></button></div>
+<div class="row tools"><button id="showImage" data-en="Image">图片</button><button id="showCode" data-en="R code">R 代码</button><div class="space"></div>
+<button id="copyImage" class="copyBtn"><svg><use href="#copy"/></svg><span data-en="Copy image">复制图片</span></button><button id="copyCode" class="copyBtn" hidden><svg><use href="#copy"/></svg><span data-en="Copy code">复制代码</span></button>
+<button id="download" disabled><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></button></div>
 <div id="stage"><img id="figure" alt=""><pre id="source" tabindex="0" hidden></pre><p id="msg" role="status"></p></div>
-<div class="row pager"><button id="prev" aria-label="上一张"><svg><use href="#left"/></svg></button><span id="position"></span><button id="next" aria-label="下一张"><svg><use href="#right"/></svg></button></div>
+<div class="row pager"><button id="prev" data-label="Previous chart" aria-label="上一张"><svg><use href="#left"/></svg></button><span id="position"></span><button id="next" data-label="Next chart" aria-label="下一张"><svg><use href="#right"/></svg></button></div>
 </dialog>
-<dialog id="sharing" aria-labelledby="shareTitle"><div class="row"><h2 id="shareTitle">分享图库</h2><div class="space"></div><button data-close aria-label="关闭分享"><svg><use href="#close"/></svg></button></div>
-<input id="url" readonly aria-label="分享链接"><button class="primary" id="copyUrl">复制链接</button>
-<div class="row networks"><a id="x" target="_blank" rel="noopener noreferrer">X</a><a id="wb" target="_blank" rel="noopener noreferrer">微博</a><a id="li" target="_blank" rel="noopener noreferrer">LinkedIn</a></div></dialog>
-<dialog id="setup" aria-labelledby="setupTitle"><div class="row"><h2 id="setupTitle">安装 Rcoder 作图</h2><div class="space"></div><button data-close aria-label="关闭安装"><svg><use href="#close"/></svg></button></div>
-<p>先在电脑上安装 R。打开 DeepSeek Harness，在「插件管理 → 添加插件 → npm 来源」粘贴下方包名，点击安装。</p>
-<input id="package" readonly value="dsh-rcoder-ggplot" aria-label="插件包名"><button id="copyName" class="primary">复制包名</button>
-<a class="demo" target="_blank" rel="noopener noreferrer" href="https://cdn.jsdelivr.net/gh/shalom-lab/dsh-rcoder-ggplot@main/promo/output/rcoder-wide-voice.mp4">观看 39 秒演示 ↗</a></dialog>
+<dialog id="sharing" aria-labelledby="shareTitle"><div class="row"><h2 id="shareTitle">分享图库</h2><div class="space"></div><button data-close data-label="Close" aria-label="关闭分享"><svg><use href="#close"/></svg></button></div>
+<div class="sharePreview"><img id="shareImage" alt=""><div><strong id="shareName"></strong><small id="shareBy"></small></div></div>
+<input id="url" data-label="Share link" readonly aria-label="分享链接"><button class="primary" id="copyUrl">复制链接</button>
+<div class="row networks"><a id="x" target="_blank" rel="noopener noreferrer">X</a><a id="wb" target="_blank" rel="noopener noreferrer" data-en="Weibo">微博</a><a id="li" target="_blank" rel="noopener noreferrer">LinkedIn</a></div></dialog>
+<dialog id="setup" aria-labelledby="setupTitle"><div class="row"><h2 id="setupTitle" data-en="Install Rcoder">安装 Rcoder 作图</h2><div class="space"></div><button data-close data-label="Close" aria-label="关闭安装"><svg><use href="#close"/></svg></button></div>
+<p data-en="Install R first. In DeepSeek Harness go to Plugins → Add plugin → npm, paste the package name below and click Install.">先在电脑上安装 R。打开 DeepSeek Harness，在「插件管理 → 添加插件 → npm 来源」粘贴下方包名，点击安装。</p>
+<input id="package" data-label="Package name" readonly value="dsh-rcoder-ggplot" aria-label="插件包名"><button id="copyName" data-en="Copy name" class="primary">复制包名</button>
+<button class="demo" data-watch data-en="Watch installation · 0:24">看安装演示 · 从 00:24 开始</button></dialog>
+<dialog id="videoDialog" aria-labelledby="videoName">
+<div class="row"><h2 id="videoName" data-en="Rcoder demo · Mandarin">Rcoder 作图演示</h2><div class="space"></div><button data-close data-label="Close" aria-label="关闭"><svg><use href="#close"/></svg></button></div>
+<video controls playsinline id="movie" preload="none" poster="cover.webp"></video>
+<a class="demo" href="https://github.com/shalom-lab/dsh-rcoder-ggplot/raw/refs/heads/main/promo/output/rcoder-wide-voice.mp4" target="_blank" rel="noreferrer" data-en="Trouble playing? Open on GitHub ↗">播放不畅？在 GitHub 打开 ↗</a>
+</dialog>
 </body></html>
