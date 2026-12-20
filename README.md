@@ -6,7 +6,7 @@
 
 **Rcoder 作图 · 给一张参考图，在 DeepSeek Harness 中生成可编辑的 R 代码。**
 
-**简体中文** · [English](https://github.com/shalom-lab/dsh-rcoder-ggplot/blob/main/en/README.md) · [日本語](https://github.com/shalom-lab/dsh-rcoder-ggplot/blob/main/ja/README.md) · [Español](https://github.com/shalom-lab/dsh-rcoder-ggplot/blob/main/es/README.md) · [Français](https://github.com/shalom-lab/dsh-rcoder-ggplot/blob/main/fr/README.md) · [Deutsch](https://github.com/shalom-lab/dsh-rcoder-ggplot/blob/main/de/README.md) · [Русский](https://github.com/shalom-lab/dsh-rcoder-ggplot/blob/main/ru/README.md) · [Português](https://github.com/shalom-lab/dsh-rcoder-ggplot/blob/main/pt/README.md)
+**简体中文** · [English](https://github.com/shalom-lab/dsh-rcoder-ggplot/blob/main/i18n/en/README.md) · [日本語](https://github.com/shalom-lab/dsh-rcoder-ggplot/blob/main/i18n/ja/README.md) · [Español](https://github.com/shalom-lab/dsh-rcoder-ggplot/blob/main/i18n/es/README.md) · [Français](https://github.com/shalom-lab/dsh-rcoder-ggplot/blob/main/i18n/fr/README.md) · [Deutsch](https://github.com/shalom-lab/dsh-rcoder-ggplot/blob/main/i18n/de/README.md) · [Русский](https://github.com/shalom-lab/dsh-rcoder-ggplot/blob/main/i18n/ru/README.md) · [Português](https://github.com/shalom-lab/dsh-rcoder-ggplot/blob/main/i18n/pt/README.md)
 
 [![npm](https://img.shields.io/npm/v/dsh-rcoder-ggplot?color=1d4ed8)](https://www.npmjs.com/package/dsh-rcoder-ggplot)
 [![DeepSeek Harness](https://img.shields.io/badge/DeepSeek_Harness-Plugin-17233d)](https://github.com/deepseek-ai/deepseek-harness)

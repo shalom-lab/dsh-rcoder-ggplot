@@ -2,15 +2,15 @@
 
 <div align="center">
 
-<img src="../icon.svg" alt="Rcoder" width="96" />
+<img src="../../icon.svg" alt="Rcoder" width="96" />
 
 **Rcoder 作図 · DeepSeek Harness で見本のグラフから編集可能な R コードを生成**
 
-[简体中文](../README.md) · [English](../en/README.md) · **日本語** · [Español](../es/README.md) · [Français](../fr/README.md) · [Deutsch](../de/README.md) · [Русский](../ru/README.md) · [Português](../pt/README.md)
+[简体中文](../../README.md) · [English](../en/README.md) · **日本語** · [Español](../es/README.md) · [Français](../fr/README.md) · [Deutsch](../de/README.md) · [Русский](../ru/README.md) · [Português](../pt/README.md)
 
 [![npm](https://img.shields.io/npm/v/dsh-rcoder-ggplot?color=1d4ed8)](https://www.npmjs.com/package/dsh-rcoder-ggplot)
 [![DeepSeek Harness](https://img.shields.io/badge/DeepSeek_Harness-Plugin-17233d)](https://github.com/deepseek-ai/deepseek-harness)
-[![MIT](https://img.shields.io/badge/License-MIT-16845b)](../LICENSE)
+[![MIT](https://img.shields.io/badge/License-MIT-16845b)](../../LICENSE)
 
 [共有ギャラリー](https://shalom-lab.github.io/dsh-rcoder-ggplot/?lang=en) · [インストール方法](https://shalom-lab.github.io/dsh-rcoder-ggplot/?lang=en#guide) · [英語のデモ（29 秒）](https://cdn.jsdelivr.net/gh/shalom-lab/dsh-rcoder-ggplot@main/promo/output/en/rcoder-wide-voice.mp4) · [リリース](https://github.com/shalom-lab/dsh-rcoder-ggplot/releases)
 
@@ -53,7 +53,7 @@ CSV や Excel のデータからも作図できます。画面は DSH の言語�
 
 ## 🎬 操作の流れ
 
-[<img src="../promo/output/en/cover-wide.png" width="760" alt="英語のデモを見る（29 秒）">](https://cdn.jsdelivr.net/gh/shalom-lab/dsh-rcoder-ggplot@main/promo/output/en/rcoder-wide-voice.mp4)
+[<img src="../../promo/output/en/cover-wide.png" width="760" alt="英語のデモを見る（29 秒）">](https://cdn.jsdelivr.net/gh/shalom-lab/dsh-rcoder-ggplot@main/promo/output/en/rcoder-wide-voice.mp4)
 
 [▶ 英語のデモを見る（29 秒）](https://cdn.jsdelivr.net/gh/shalom-lab/dsh-rcoder-ggplot@main/promo/output/en/rcoder-wide-voice.mp4) · [インストールガイド（英語）](https://shalom-lab.github.io/dsh-rcoder-ggplot/?lang=en#guide) · [MP4 をダウンロード](https://github.com/shalom-lab/dsh-rcoder-ggplot/raw/refs/heads/main/promo/output/en/rcoder-wide-voice.mp4?download=1)
 
@@ -63,19 +63,19 @@ CSV や Excel のデータからも作図できます。画面は DSH の言語�
 
 左側には過去の会話、右側には現在の会話で作成したグラフが並びます。中央で会話、コード、実行結果を確認できます。
 
-<img src="../image/chat-workspace.png" alt="作業画面" width="960" />
+<img src="../../image/chat-workspace.png" alt="作業画面" width="960" />
 
 ### 作品の詳細
 
 画像と R コードを切り替えて、コードをコピーしたり画像を保存したりできます。共有ギャラリーに投稿するには、作品詳細の共有矢印をクリックします。
 
-<img src="../image/artifact-preview.png" alt="作品の詳細" width="960" />
+<img src="../../image/artifact-preview.png" alt="作品の詳細" width="960" />
 
 ### [共有ギャラリー ↗](https://shalom-lab.github.io/dsh-rcoder-ggplot/?lang=en)
 
 ツールバーからウェブ版ギャラリーを開き、カテゴリ、タグ、キーワードで検索できます。作品を開くと、画像やコードのコピー、PNG や R スクリプトのダウンロードができます。
 
-[<img src="../image/community-gallery.png" alt="共有ギャラリー" width="960" />](https://shalom-lab.github.io/dsh-rcoder-ggplot/?lang=en)
+[<img src="../../image/community-gallery.png" alt="共有ギャラリー" width="960" />](https://shalom-lab.github.io/dsh-rcoder-ggplot/?lang=en)
 
 ## 🔒 コードの実行と共有
 
@@ -87,6 +87,6 @@ CSV や Excel のデータからも作図できます。画面は DSH の言語�
 
 <div align="center">
 
-[GitHub でスターを付ける ⭐](https://github.com/shalom-lab/dsh-rcoder-ggplot) · [問題を報告](https://github.com/shalom-lab/dsh-rcoder-ggplot/issues) · [MIT ライセンス](../LICENSE)
+[GitHub でスターを付ける ⭐](https://github.com/shalom-lab/dsh-rcoder-ggplot) · [問題を報告](https://github.com/shalom-lab/dsh-rcoder-ggplot/issues) · [MIT ライセンス](../../LICENSE)
 
 </div>

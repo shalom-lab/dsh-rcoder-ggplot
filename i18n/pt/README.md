@@ -2,15 +2,15 @@
 
 <div align="center">
 
-<img src="../icon.svg" alt="Rcoder" width="96" />
+<img src="../../icon.svg" alt="Rcoder" width="96" />
 
 **Rcoder Gráficos · Transforme a imagem de um gráfico em código R editável no DeepSeek Harness.**
 
-[简体中文](../README.md) · [English](../en/README.md) · [日本語](../ja/README.md) · [Español](../es/README.md) · [Français](../fr/README.md) · [Deutsch](../de/README.md) · [Русский](../ru/README.md) · **Português**
+[简体中文](../../README.md) · [English](../en/README.md) · [日本語](../ja/README.md) · [Español](../es/README.md) · [Français](../fr/README.md) · [Deutsch](../de/README.md) · [Русский](../ru/README.md) · **Português**
 
 [![npm](https://img.shields.io/npm/v/dsh-rcoder-ggplot?color=1d4ed8)](https://www.npmjs.com/package/dsh-rcoder-ggplot)
 [![DeepSeek Harness](https://img.shields.io/badge/DeepSeek_Harness-Plugin-17233d)](https://github.com/deepseek-ai/deepseek-harness)
-[![MIT](https://img.shields.io/badge/License-MIT-16845b)](../LICENSE)
+[![MIT](https://img.shields.io/badge/License-MIT-16845b)](../../LICENSE)
 
 [Galeria da comunidade](https://shalom-lab.github.io/dsh-rcoder-ggplot/?lang=en) · [Instalação](https://shalom-lab.github.io/dsh-rcoder-ggplot/?lang=en#guide) · [Demonstração em inglês de 29 s](https://cdn.jsdelivr.net/gh/shalom-lab/dsh-rcoder-ggplot@main/promo/output/en/rcoder-wide-voice.mp4) · [Versões](https://github.com/shalom-lab/dsh-rcoder-ggplot/releases)
 
@@ -53,7 +53,7 @@ Também é possível criar gráficos com seus próprios dados em arquivos CSV ou
 
 ## 🎬 Veja como funciona
 
-[<img src="../promo/output/en/cover-wide.png" width="760" alt="Assistir à demonstração em inglês de 29 s">](https://cdn.jsdelivr.net/gh/shalom-lab/dsh-rcoder-ggplot@main/promo/output/en/rcoder-wide-voice.mp4)
+[<img src="../../promo/output/en/cover-wide.png" width="760" alt="Assistir à demonstração em inglês de 29 s">](https://cdn.jsdelivr.net/gh/shalom-lab/dsh-rcoder-ggplot@main/promo/output/en/rcoder-wide-voice.mp4)
 
 [▶ Assistir à demonstração em inglês de 29 s](https://cdn.jsdelivr.net/gh/shalom-lab/dsh-rcoder-ggplot@main/promo/output/en/rcoder-wide-voice.mp4) · [Guia de instalação em inglês](https://shalom-lab.github.io/dsh-rcoder-ggplot/?lang=en#guide) · [Baixar MP4](https://github.com/shalom-lab/dsh-rcoder-ggplot/raw/refs/heads/main/promo/output/en/rcoder-wide-voice.mp4?download=1)
 
@@ -63,19 +63,19 @@ Também é possível criar gráficos com seus próprios dados em arquivos CSV ou
 
 À esquerda ficam as conversas anteriores e à direita, os gráficos da conversa atual. O painel central mostra as mensagens, o código e o resultado.
 
-<img src="../image/chat-workspace.png" alt="Área de trabalho" width="960" />
+<img src="../../image/chat-workspace.png" alt="Área de trabalho" width="960" />
 
 ### Detalhes do gráfico
 
 Alterne entre a imagem e o código R para baixar a imagem ou copiar o script. Use a seta de compartilhamento nos detalhes do gráfico para enviá-lo à galeria.
 
-<img src="../image/artifact-preview.png" alt="Detalhes do gráfico" width="960" />
+<img src="../../image/artifact-preview.png" alt="Detalhes do gráfico" width="960" />
 
 ### [Galeria da comunidade ↗](https://shalom-lab.github.io/dsh-rcoder-ggplot/?lang=en)
 
 Abra a galeria online pela barra de ferramentas. Pesquise por categoria, etiqueta ou palavra-chave. Abra um gráfico para copiar a imagem ou o código, ou baixar o PNG ou o script R.
 
-[<img src="../image/community-gallery.png" alt="Galeria da comunidade" width="960" />](https://shalom-lab.github.io/dsh-rcoder-ggplot/?lang=en)
+[<img src="../../image/community-gallery.png" alt="Galeria da comunidade" width="960" />](https://shalom-lab.github.io/dsh-rcoder-ggplot/?lang=en)
 
 ## 🔒 Execução e compartilhamento
 
@@ -87,6 +87,6 @@ Abra a galeria online pela barra de ferramentas. Pesquise por categoria, etiquet
 
 <div align="center">
 
-[Dar uma estrela no GitHub ⭐](https://github.com/shalom-lab/dsh-rcoder-ggplot) · [Relatar um problema](https://github.com/shalom-lab/dsh-rcoder-ggplot/issues) · [Licença MIT](../LICENSE)
+[Dar uma estrela no GitHub ⭐](https://github.com/shalom-lab/dsh-rcoder-ggplot) · [Relatar um problema](https://github.com/shalom-lab/dsh-rcoder-ggplot/issues) · [Licença MIT](../../LICENSE)
 
 </div>

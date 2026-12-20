@@ -2,15 +2,15 @@
 
 <div align="center">
 
-<img src="../icon.svg" alt="Rcoder" width="96" />
+<img src="../../icon.svg" alt="Rcoder" width="96" />
 
 **Rcoder Графики · Превратите изображение графика в редактируемый код R в DeepSeek Harness.**
 
-[简体中文](../README.md) · [English](../en/README.md) · [日本語](../ja/README.md) · [Español](../es/README.md) · [Français](../fr/README.md) · [Deutsch](../de/README.md) · **Русский** · [Português](../pt/README.md)
+[简体中文](../../README.md) · [English](../en/README.md) · [日本語](../ja/README.md) · [Español](../es/README.md) · [Français](../fr/README.md) · [Deutsch](../de/README.md) · **Русский** · [Português](../pt/README.md)
 
 [![npm](https://img.shields.io/npm/v/dsh-rcoder-ggplot?color=1d4ed8)](https://www.npmjs.com/package/dsh-rcoder-ggplot)
 [![DeepSeek Harness](https://img.shields.io/badge/DeepSeek_Harness-Plugin-17233d)](https://github.com/deepseek-ai/deepseek-harness)
-[![MIT](https://img.shields.io/badge/License-MIT-16845b)](../LICENSE)
+[![MIT](https://img.shields.io/badge/License-MIT-16845b)](../../LICENSE)
 
 [Галерея сообщества](https://shalom-lab.github.io/dsh-rcoder-ggplot/?lang=en) · [Установка](https://shalom-lab.github.io/dsh-rcoder-ggplot/?lang=en#guide) · [Демо на английском (29 с)](https://cdn.jsdelivr.net/gh/shalom-lab/dsh-rcoder-ggplot@main/promo/output/en/rcoder-wide-voice.mp4) · [Версии](https://github.com/shalom-lab/dsh-rcoder-ggplot/releases)
 
@@ -53,7 +53,7 @@ Rcoder выберет подходящий пакет, например ggplot2,
 
 ## 🎬 Видеодемонстрация
 
-[<img src="../promo/output/en/cover-wide.png" width="760" alt="Смотреть демо на английском (29 с)">](https://cdn.jsdelivr.net/gh/shalom-lab/dsh-rcoder-ggplot@main/promo/output/en/rcoder-wide-voice.mp4)
+[<img src="../../promo/output/en/cover-wide.png" width="760" alt="Смотреть демо на английском (29 с)">](https://cdn.jsdelivr.net/gh/shalom-lab/dsh-rcoder-ggplot@main/promo/output/en/rcoder-wide-voice.mp4)
 
 [▶ Смотреть демо на английском (29 с)](https://cdn.jsdelivr.net/gh/shalom-lab/dsh-rcoder-ggplot@main/promo/output/en/rcoder-wide-voice.mp4) · [Инструкция по установке на английском](https://shalom-lab.github.io/dsh-rcoder-ggplot/?lang=en#guide) · [Скачать MP4](https://github.com/shalom-lab/dsh-rcoder-ggplot/raw/refs/heads/main/promo/output/en/rcoder-wide-voice.mp4?download=1)
 
@@ -63,19 +63,19 @@ Rcoder выберет подходящий пакет, например ggplot2,
 
 Слева расположены предыдущие диалоги, справа — графики из текущего чата. В центре видны сообщения, код и результат.
 
-<img src="../image/chat-workspace.png" alt="Рабочая область" width="960" />
+<img src="../../image/chat-workspace.png" alt="Рабочая область" width="960" />
 
 ### Просмотр графика
 
 Переключайтесь между изображением и кодом R, чтобы скачать картинку или скопировать скрипт. Чтобы предложить график для галереи, нажмите стрелку «Поделиться» в окне просмотра.
 
-<img src="../image/artifact-preview.png" alt="Просмотр графика" width="960" />
+<img src="../../image/artifact-preview.png" alt="Просмотр графика" width="960" />
 
 ### [Галерея сообщества ↗](https://shalom-lab.github.io/dsh-rcoder-ggplot/?lang=en)
 
 Откройте веб-галерею с панели инструментов. Ищите графики по категории, тегу или ключевому слову. Откройте график, чтобы скопировать изображение или код, скачать PNG или скрипт R.
 
-[<img src="../image/community-gallery.png" alt="Галерея сообщества" width="960" />](https://shalom-lab.github.io/dsh-rcoder-ggplot/?lang=en)
+[<img src="../../image/community-gallery.png" alt="Галерея сообщества" width="960" />](https://shalom-lab.github.io/dsh-rcoder-ggplot/?lang=en)
 
 ## 🔒 Запуск кода и публикация
 
@@ -87,6 +87,6 @@ Rcoder выберет подходящий пакет, например ggplot2,
 
 <div align="center">
 
-[Поставить звезду на GitHub ⭐](https://github.com/shalom-lab/dsh-rcoder-ggplot) · [Сообщить о проблеме](https://github.com/shalom-lab/dsh-rcoder-ggplot/issues) · [Лицензия MIT](../LICENSE)
+[Поставить звезду на GitHub ⭐](https://github.com/shalom-lab/dsh-rcoder-ggplot) · [Сообщить о проблеме](https://github.com/shalom-lab/dsh-rcoder-ggplot/issues) · [Лицензия MIT](../../LICENSE)
 
 </div>

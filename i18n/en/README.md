@@ -2,15 +2,15 @@
 
 <div align="center">
 
-<img src="../icon.svg" alt="Rcoder" width="96" />
+<img src="../../icon.svg" alt="Rcoder" width="96" />
 
 **Rcoder Charts · Turn a reference chart into editable R code in DeepSeek Harness.**
 
-[简体中文](../README.md) · **English** · [日本語](../ja/README.md) · [Español](../es/README.md) · [Français](../fr/README.md) · [Deutsch](../de/README.md) · [Русский](../ru/README.md) · [Português](../pt/README.md)
+[简体中文](../../README.md) · **English** · [日本語](../ja/README.md) · [Español](../es/README.md) · [Français](../fr/README.md) · [Deutsch](../de/README.md) · [Русский](../ru/README.md) · [Português](../pt/README.md)
 
 [![npm](https://img.shields.io/npm/v/dsh-rcoder-ggplot?color=1d4ed8)](https://www.npmjs.com/package/dsh-rcoder-ggplot)
 [![DeepSeek Harness](https://img.shields.io/badge/DeepSeek_Harness-Plugin-17233d)](https://github.com/deepseek-ai/deepseek-harness)
-[![MIT](https://img.shields.io/badge/License-MIT-16845b)](../LICENSE)
+[![MIT](https://img.shields.io/badge/License-MIT-16845b)](../../LICENSE)
 
 [Community gallery](https://shalom-lab.github.io/dsh-rcoder-ggplot/?lang=en) · [Installation](https://shalom-lab.github.io/dsh-rcoder-ggplot/?lang=en#guide) · [29s demo in English](https://cdn.jsdelivr.net/gh/shalom-lab/dsh-rcoder-ggplot@main/promo/output/en/rcoder-wide-voice.mp4) · [Releases](https://github.com/shalom-lab/dsh-rcoder-ggplot/releases)
 
@@ -53,7 +53,7 @@ You can also plot your own data from CSV or Excel files. The interface follows y
 
 ## 🎬 Watch the workflow
 
-[<img src="../promo/output/en/cover-wide.png" width="760" alt="Play the English demo of chart recreation, color changes and installation">](https://cdn.jsdelivr.net/gh/shalom-lab/dsh-rcoder-ggplot@main/promo/output/en/rcoder-wide-voice.mp4)
+[<img src="../../promo/output/en/cover-wide.png" width="760" alt="Play the English demo of chart recreation, color changes and installation">](https://cdn.jsdelivr.net/gh/shalom-lab/dsh-rcoder-ggplot@main/promo/output/en/rcoder-wide-voice.mp4)
 
 [▶ Watch the 29-second demo in English](https://cdn.jsdelivr.net/gh/shalom-lab/dsh-rcoder-ggplot@main/promo/output/en/rcoder-wide-voice.mp4) · [Installation guide in English](https://shalom-lab.github.io/dsh-rcoder-ggplot/?lang=en#guide) · [Download MP4](https://github.com/shalom-lab/dsh-rcoder-ggplot/raw/refs/heads/main/promo/output/en/rcoder-wide-voice.mp4?download=1)
 
@@ -63,19 +63,19 @@ You can also plot your own data from CSV or Excel files. The interface follows y
 
 Find earlier conversations on the left and charts from the current chat on the right. The center pane shows the conversation, script and rendered output.
 
-<img src="../image/chat-workspace.png" alt="Rcoder workspace with a reference image, generated code and chart" width="960" />
+<img src="../../image/chat-workspace.png" alt="Rcoder workspace with a reference image, generated code and chart" width="960" />
 
 ### Chart details
 
 Switch between the image and R code to copy the script or download the image. Use the share arrow in chart details to submit your work to the community gallery.
 
-<img src="../image/artifact-preview.png" alt="A nine-panel training diagnostic chart with image and R code tabs" width="960" />
+<img src="../../image/artifact-preview.png" alt="A nine-panel training diagnostic chart with image and R code tabs" width="960" />
 
 ### [Community gallery ↗](https://shalom-lab.github.io/dsh-rcoder-ggplot/?lang=en)
 
 Open the online gallery from the toolbar. Browse by category, tag or keyword, then open a chart to copy the image or code, or download a PNG or R script.
 
-[<img src="../image/community-gallery.png" alt="Browse published R charts in the online community gallery" width="960" />](https://shalom-lab.github.io/dsh-rcoder-ggplot/?lang=en)
+[<img src="../../image/community-gallery.png" alt="Browse published R charts in the online community gallery" width="960" />](https://shalom-lab.github.io/dsh-rcoder-ggplot/?lang=en)
 
 ## 🔒 Running and sharing code
 
@@ -87,6 +87,6 @@ Open the online gallery from the toolbar. Browse by category, tag or keyword, th
 
 <div align="center">
 
-Enjoy Rcoder Charts? [Star the project ⭐](https://github.com/shalom-lab/dsh-rcoder-ggplot) · [Report an issue](https://github.com/shalom-lab/dsh-rcoder-ggplot/issues) · [MIT License](../LICENSE)
+Enjoy Rcoder Charts? [Star the project ⭐](https://github.com/shalom-lab/dsh-rcoder-ggplot) · [Report an issue](https://github.com/shalom-lab/dsh-rcoder-ggplot/issues) · [MIT License](../../LICENSE)
 
 </div>
